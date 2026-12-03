@@ -56,138 +56,69 @@ const groups: { title: string; rows: Forum[] }[] = [
   ]}
 ];
 
-
-const makerCatalog:{name:string;domain:string;terms:string[]}[]=[
-{name:'BMW',domain:'bmw.com',terms:['宝马','Bimmer']},{name:'Audi',domain:'audi.com',terms:['奥迪','Audi']},{name:'Volkswagen',domain:'vw.com',terms:['高尔夫','Jetta','VW']},{name:'Mercedes-Benz',domain:'mercedes-benz.com',terms:['奔驰','Mercedes','Benz']},{name:'Porsche',domain:'porsche.com',terms:['保时捷','Porsche']},{name:'Ford',domain:'ford.com',terms:['福特','Ford','野马','F-150']},{name:'Chevrolet',domain:'chevrolet.com',terms:['科迈罗','克尔维特','Corvette','Camaro']},{name:'Dodge',domain:'dodge.com',terms:['道奇','Dodge','Challenger','Charger']},{name:'Subaru',domain:'subaru.com',terms:['斯巴鲁','Subaru','WRX','BRZ']},{name:'Nissan',domain:'nissanusa.com',terms:['日产','Nissan','GT-R','350Z','370Z']},{name:'Toyota',domain:'toyota.com',terms:['丰田','Toyota','GR86']},{name:'Honda',domain:'automobiles.honda.com',terms:['本田','Honda','Civic','S2000']},{name:'Acura',domain:'acura.com',terms:['讴歌','Acura','NSX','TLX']},{name:'Lexus',domain:'lexus.com',terms:['雷克萨斯','Lexus']},{name:'Mitsubishi',domain:'mitsubishi-motors.com',terms:['三菱','Mitsubishi','Evo']},{name:'Mazda',domain:'mazda.com',terms:['马自达','Mazda','MX-5']},{name:'Tesla',domain:'tesla.com',terms:['特斯拉','Tesla','Model 3','Model Y']},{name:'Jeep',domain:'jeep.com',terms:['Jeep','Wrangler']}
+const makerCatalog:{name:string;terms:string[]}[]=[
+{name:'BMW',terms:['宝马','Bimmer']},{name:'Audi',terms:['奥迪','Audi']},{name:'Volkswagen',terms:['高尔夫','Jetta','VW']},{name:'Mercedes-Benz',terms:['奔驰','Mercedes','Benz']},{name:'Porsche',terms:['保时捷','Porsche']},{name:'Ford',terms:['福特','Ford','野马','F-150']},{name:'Chevrolet',terms:['科迈罗','克尔维特','Corvette','Camaro']},{name:'Dodge',terms:['道奇','Dodge','Challenger','Charger']},{name:'Subaru',terms:['斯巴鲁','Subaru','WRX','BRZ']},{name:'Nissan',terms:['日产','Nissan','GT-R','350Z','370Z']},{name:'Toyota',terms:['丰田','Toyota','GR86']},{name:'Honda',terms:['本田','Honda','Civic','S2000']},{name:'Acura',terms:['讴歌','Acura','NSX','TLX']},{name:'Lexus',terms:['雷克萨斯','Lexus']},{name:'Mitsubishi',terms:['三菱','Mitsubishi','Evo']},{name:'Mazda',terms:['马自达','Mazda','MX-5']},{name:'Tesla',terms:['特斯拉','Tesla','Model 3','Model Y']},{name:'Jeep',terms:['Jeep','Wrangler']}
 ];
 function getMakers(vehicles:string){return makerCatalog.filter(m=>m.terms.some(t=>vehicles.toLowerCase().includes(t.toLowerCase()))).map(m=>m.name);}
-
-
 type Priority = 'all' | '高' | '中' | '低' | '暂缓';
-type ForumFilterContextValue = {
-  query: string;
-  setQuery: React.Dispatch<React.SetStateAction<string>>;
-  priority: Priority;
-  setPriority: React.Dispatch<React.SetStateAction<Priority>>;
-};
-const ForumFilterContext = React.createContext<ForumFilterContextValue | null>(null);
-
-export function ForumFilterProvider({ children }: { children: React.ReactNode }) {
-  const [query, setQuery] = React.useState('');
-  const [priority, setPriority] = React.useState<Priority>('all');
-  const value = React.useMemo(() => ({ query, setQuery, priority, setPriority }), [query, priority]);
-  return <ForumFilterContext.Provider value={value}>{children}</ForumFilterContext.Provider>;
+type FilterContext = {query:string;setQuery:(v:string)=>void;priority:Priority;setPriority:(v:Priority)=>void};
+const ForumFilterContext=React.createContext<FilterContext|null>(null);
+export function ForumFilterProvider({children}:{children:React.ReactNode}){
+ const [query,setQuery]=React.useState('');
+ const [priority,setPriority]=React.useState<Priority>('all');
+ const value=React.useMemo(()=>({query,setQuery,priority,setPriority}),[query,priority]);
+ return <ForumFilterContext.Provider value={value}>{children}</ForumFilterContext.Provider>;
 }
+function useFilters(){const value=React.useContext(ForumFilterContext);if(!value)throw new Error('ForumFilterProvider missing');return value;}
 
-function useForumFilters() {
-  const context = React.useContext(ForumFilterContext);
-  if (!context) throw new Error('ForumFilterProvider is missing');
-  return context;
+function PdsSearch({value,onValueChange}:{value:string;onValueChange:(v:string)=>void}){
+ const ref=React.useRef<HTMLElement|null>(null);
+ React.useEffect(()=>{const el=ref.current;if(!el)return;const update=(e:Event)=>onValueChange((e.target as HTMLElement & {value?:string}).value??'');el.addEventListener('input',update);return()=>el.removeEventListener('input',update);},[onValueChange]);
+ React.useEffect(()=>{if(ref.current)(ref.current as HTMLElement & {value:string}).value=value;},[value]);
+ return <p-input-search ref={ref as React.Ref<HTMLElement>} label="关键词" name="channel-search" placeholder="搜索论坛、制造商或改装风格" value={value} clear indicator />;
 }
-
-function PdsPureButton({ onClick, children, label }: { onClick: () => void; children: string; label: string }) {
-  return React.createElement('p-button-pure', {
-    type: 'button',
-    icon: 'close',
-    'hide-label': 'true',
-    'aria-label': label,
-    onClick
-  }, children);
+function PdsPrioritySelect({value,onValueChange}:{value:Priority;onValueChange:(v:Priority)=>void}){
+ const ref=React.useRef<HTMLElement|null>(null);
+ React.useEffect(()=>{const el=ref.current;if(!el)return;const update=(e:Event)=>onValueChange(((e as CustomEvent<{value:string}>).detail?.value??(e.target as HTMLElement & {value?:string}).value??'all') as Priority);el.addEventListener('change',update);return()=>el.removeEventListener('change',update);},[onValueChange]);
+ React.useEffect(()=>{if(ref.current)(ref.current as HTMLElement & {value:string}).value=value;},[value]);
+ return <p-select ref={ref as React.Ref<HTMLElement>} label="优先级" name="channel-priority" value={value}>
+  <p-select-option value="all">全部渠道</p-select-option><p-select-option value="高">高优先级</p-select-option><p-select-option value="中">中优先级</p-select-option><p-select-option value="低">低优先级</p-select-option><p-select-option value="暂缓">暂缓</p-select-option>
+ </p-select>;
 }
-
-export function ForumFilterHeader() {
-  const { query, setQuery, priority, setPriority } = useForumFilters();
-  return (
-    <div className="uranus-filter-controls">
-      <label className="uranus-field uranus-field--search">
-        <span>关键词</span>
-        <input
-          type="search"
-          value={query}
-          placeholder="搜索论坛、制造商或改装风格"
-          onChange={(event) => setQuery(event.target.value)}
-        />
-      </label>
-      <label className="uranus-field uranus-field--priority">
-        <span>优先级</span>
-        <select value={priority} onChange={(event) => setPriority(event.target.value as Priority)}>
-          <option value="all">全部渠道</option>
-          <option value="高">高优先级</option>
-          <option value="中">中优先级</option>
-          <option value="低">低优先级</option>
-          <option value="暂缓">暂缓</option>
-        </select>
-      </label>
-      <button className="uranus-clear-button" type="button" onClick={() => { setQuery(''); setPriority('all'); }}>
-        CLEAR ALL <span aria-hidden="true">↗</span>
-      </button>
+export function ForumFilterHeader(){
+ const {query,setQuery,priority,setPriority}=useFilters();
+ const clear=()=>{setQuery('');setPriority('all');};
+ return <div className="uranus-filter-controls">
+  <PdsSearch value={query} onValueChange={setQuery}/>
+  <PdsPrioritySelect value={priority} onValueChange={setPriority}/>
+  <p-button-pure className="uranus-clear" icon="close" type="button" onClick={clear}>清除筛选</p-button-pure>
+ </div>;
+}
+export function ForumsPage(){
+ const {query,priority}=useFilters();
+ const filteredGroups=React.useMemo(()=>groups.map(group=>({...group,rows:group.rows.filter(row=>{
+  const matchesPriority=priority==='all'||row.priority===priority;
+  const searchable=`${row.name} ${getMakers(row.vehicles).join(' ')} ${row.style} ${row.priority}`.toLocaleLowerCase();
+  return matchesPriority&&(!query.trim()||searchable.includes(query.trim().toLocaleLowerCase()));
+ })})).filter(group=>group.rows.length>0),[priority,query]);
+ const total=filteredGroups.reduce((sum,g)=>sum+g.rows.length,0);
+ return <div className="uranus-forum-content">
+  <div className="uranus-result-line"><span>显示渠道 <strong>{total}</strong></span><p-text color="contrast-medium" size="xs">GLOBAL COMMUNITY SOURCES</p-text></div>
+  {filteredGroups.length===0?<div className="uranus-empty-card"><p-heading tag="h3" size="lg">没有匹配的渠道</p-heading><p-text color="contrast-medium">请调整搜索关键词或优先级筛选条件</p-text></div>:
+   filteredGroups.map((group,index)=><section className="uranus-forum-section" key={group.title}>
+    <div className="uranus-section-heading"><div><span className="uranus-section-index">{String(index+1).padStart(2,'0')}</span><p-heading tag="h3" size="lg">{group.title}</p-heading></div><p-tag>{String(group.rows.length).padStart(2,'0')} CHANNELS</p-tag></div>
+    <div className="uranus-table-card">
+     <p-table caption={group.title+'渠道列表'}>
+      <p-table-head><p-table-head-row><p-table-head-cell>论坛 / 社区</p-table-head-cell><p-table-head-cell>制造商</p-table-head-cell><p-table-head-cell>主流改装风格</p-table-head-cell><p-table-head-cell>优先级</p-table-head-cell></p-table-head-row></p-table-head>
+      <p-table-body>{group.rows.map(row=><p-table-row key={row.name}>
+       <p-table-cell><p-link href={row.url} target="_blank" rel="noreferrer">{row.name}</p-link></p-table-cell>
+       <p-table-cell>{getMakers(row.vehicles).join(' / ')||'多品牌'}</p-table-cell>
+       <p-table-cell>{row.style}</p-table-cell>
+       <p-table-cell><p-tag variant={row.priority==='高'?'primary':row.priority==='暂缓'?'warning':'secondary'}>{row.priority}</p-tag></p-table-cell>
+      </p-table-row>)}</p-table-body>
+     </p-table>
     </div>
-  );
-}
-
-export function ForumsPage() {
-  const { query, priority } = useForumFilters();
-  const filteredGroups = React.useMemo(() => groups.map((group) => ({
-    ...group,
-    rows: group.rows.filter((row) => {
-      const matchesPriority = priority === 'all' || row.priority === priority;
-      const searchable = `${row.name} ${getMakers(row.vehicles).join(' ')} ${row.style} ${row.priority}`.toLocaleLowerCase();
-      return matchesPriority && (!query.trim() || searchable.includes(query.trim().toLocaleLowerCase()));
-    })
-  })).filter((group) => group.rows.length > 0), [priority, query]);
-
-  const visibleTotal = filteredGroups.reduce((sum, group) => sum + group.rows.length, 0);
-
-  return (
-    <div className="uranus-forum-content">
-      <div className="uranus-result-line">
-        <span>显示渠道 <strong>{visibleTotal}</strong></span>
-        <span>GLOBAL COMMUNITY SOURCES</span>
-      </div>
-      {filteredGroups.length === 0 ? (
-        <div className="uranus-empty-state">
-          <p-heading tag="h3" size="lg">没有匹配的渠道</p-heading>
-          <p-text color="contrast-medium">请调整搜索关键词或优先级筛选条件</p-text>
-        </div>
-      ) : filteredGroups.map((group, groupIndex) => (
-        <section className="uranus-forum-section" key={group.title}>
-          <div className="uranus-section-heading">
-            <div>
-              <span className="uranus-section-index">{String(groupIndex + 1).padStart(2, '0')}</span>
-              <p-heading tag="h3" size="lg">{group.title}</p-heading>
-            </div>
-            <span className="uranus-group-count">{String(group.rows.length).padStart(2, '0')} CHANNELS</span>
-          </div>
-          <div className="uranus-table-scroll">
-            <table className="uranus-forum-table">
-              <thead>
-                <tr>
-                  <th>论坛 / 社区</th>
-                  <th>制造商</th>
-                  <th>主流改装风格</th>
-                  <th>优先级</th>
-                </tr>
-              </thead>
-              <tbody>
-                {group.rows.map((row) => {
-                  const manufacturers = getMakers(row.vehicles);
-                  const priorityClass = row.priority === '高' ? 'priority-high' : row.priority === '中' ? 'priority-medium' : row.priority === '低' ? 'priority-low' : 'priority-deferred';
-                  return (
-                    <tr key={row.name}>
-                      <td className="forum-name">
-                        <a href={row.url} target="_blank" rel="noreferrer">{row.name}</a>
-                      </td>
-                      <td>{manufacturers.length ? manufacturers.join(' / ') : '多品牌'}</td>
-                      <td>{row.style}</td>
-                      <td><span className={`uranus-priority ${priorityClass}`}>{row.priority}</span></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ))}
-    </div>
-  );
+   </section>)
+  }
+ </div>;
 }

@@ -13,7 +13,7 @@ const porscheDesignSystemPlugin = () => ({
   transformIndexHtml(html: string) {
     const head = [
       getComponentChunkLinks({
-        components: ['heading', 'text', 'button-pure', 'link-pure', 'icon']
+        components: ['heading', 'text', 'button', 'button-pure', 'link', 'link-pure', 'icon', 'input-search', 'select', 'table', 'tag', 'divider']
       }),
       getFontLinks(),
       getIconLinks(),
