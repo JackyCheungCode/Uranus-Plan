@@ -1,74 +1,82 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import {
-  Button,
-  DynamicPage,
-  DynamicPageHeader,
-  DynamicPageTitle,
-  NavigationLayout,
-  ShellBar,
-  SideNavigation,
-  SideNavigationGroup,
-  SideNavigationItem,
-  ThemeProvider,
-  Title
-} from '@ui5/webcomponents-react';
-import { setTheme } from '@ui5/webcomponents-base/dist/config/Theme.js';
-import '@ui5/webcomponents-react/dist/Assets.js';
-import '@ui5/webcomponents-icons/dist/globe.js';
-import '@ui5/webcomponents-icons/dist/menu.js';
 import { ForumFilterHeader, ForumFilterProvider, ForumsPage } from './ForumsPage';
+import '@porsche-design-system/components-js';
 import './styles.css';
 
-setTheme('sap_horizon');
-
 function App() {
-  const [sidebarVisible, setSidebarVisible] = React.useState(true);
-  const sideNavigation = (
-    <SideNavigation accessibleName="主导航">
-      <SideNavigationGroup text="营销途径" expanded>
-        <SideNavigationItem text="改装论坛" icon="globe" selected />
-      </SideNavigationGroup>
-    </SideNavigation>
-  );
+  const [sidebarOpen, setSidebarOpen] = React.useState(true);
+
+  const menuButton = React.createElement('p-button-pure', {
+    icon: 'menu-lines',
+    type: 'button',
+    'hide-label': 'true',
+    'aria-label': sidebarOpen ? '隐藏侧边栏' : '展开侧边栏',
+    onClick: () => setSidebarOpen((open) => !open)
+  }, sidebarOpen ? '隐藏导航' : '展开导航');
 
   return (
-    <div className="uranus-app">
-      <NavigationLayout
-        mode="Auto"
-        header={<div className="uranus-shellbar"><Button icon="menu" design="Transparent" accessibleName="切换侧边栏" onClick={() => setSidebarVisible((visible) => !visible)} /><ShellBar primaryTitle="URANUS" /></div>}
-        sideContent={sidebarVisible ? sideNavigation : undefined}
-      >
-        <ForumFilterProvider>
-          <DynamicPage
-            className="uranus-dynamic-page"
-            titleArea={
-              <DynamicPageTitle
-                heading={<Title level="H1">改装论坛</Title>}
-                snappedHeading={<Title level="H3">改装论坛</Title>}
-              />
-            }
-            headerArea={
-              <DynamicPageHeader>
-                <ForumFilterHeader />
-              </DynamicPageHeader>
-            }
-          >
-            <main className="uranus-main">
-              <ForumsPage />
-              <footer className="uranus-footer">URANUS · GLOBAL WHEEL BUSINESS</footer>
-            </main>
-          </DynamicPage>
-        </ForumFilterProvider>
-      </NavigationLayout>
-    </div>
+    <ForumFilterProvider>
+      <div className={`uranus-app ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+        <header className="uranus-topbar">
+          <div className="uranus-topbar__left">
+            {menuButton}
+            <div className="uranus-brand">
+              <p-heading tag="h1" size="lg">URANUS</p-heading>
+              <span>GLOBAL WHEEL BUSINESS</span>
+            </div>
+          </div>
+          <div className="uranus-topbar__right">
+            <span className="uranus-system-label">BUSINESS DEVELOPMENT WORKSPACE</span>
+          </div>
+        </header>
+
+        <div className="uranus-shell">
+          <aside className="uranus-sidebar" aria-hidden={!sidebarOpen}>
+            <div className="uranus-sidebar__eyebrow">WORKSPACE</div>
+            <nav aria-label="主导航">
+              <a className="uranus-nav-item is-active" href="#forums" aria-current="page">
+                <span className="uranus-nav-item__mark"></span>
+                <span>改装论坛</span>
+                <span className="uranus-nav-item__count">01</span>
+              </a>
+            </nav>
+            <div className="uranus-sidebar__footer">
+              <span>URANUS</span>
+              <span>GLOBAL / 2026</span>
+            </div>
+          </aside>
+
+          <main className="uranus-main" id="forums">
+            <div className="uranus-page-heading">
+              <div>
+                <p className="uranus-eyebrow">CUSTOMER ACQUISITION / CHANNEL DATABASE</p>
+                <p-heading tag="h2" size="2xl">改装论坛</p-heading>
+                <p-text color="contrast-medium" size="sm">全球汽车改装社区与潜在客户渠道</p-text>
+              </div>
+              <div className="uranus-page-index">CHANNEL INDEX <strong>01</strong></div>
+            </div>
+
+            <section className="uranus-filter-panel" aria-label="渠道筛选">
+              <div className="uranus-filter-panel__heading">
+                <p-heading tag="h3" size="sm">筛选渠道</p-heading>
+                <span>REFINE SELECTION</span>
+              </div>
+              <ForumFilterHeader />
+            </section>
+
+            <ForumsPage />
+            <footer className="uranus-footer">
+              <span>URANUS · GLOBAL WHEEL BUSINESS</span>
+              <span>CHANNEL INTELLIGENCE / 2026</span>
+            </footer>
+          </main>
+        </div>
+      </div>
+    </ForumFilterProvider>
   );
 }
 
 createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
-  </React.StrictMode>
+  <React.StrictMode><App /></React.StrictMode>
 );

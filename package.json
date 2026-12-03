@@ -1,7 +1,7 @@
 {
-  "name": "uranus-sap-fiori-workspace",
+  "name": "uranus-porsche-pds-workspace",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,13 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ui5/webcomponents": "2.29.0",
-    "@ui5/webcomponents-base": "2.29.0",
-    "@ui5/webcomponents-fiori": "2.29.0",
-    "@ui5/webcomponents-icons": "2.29.0",
-    "@ui5/webcomponents-react": "2.29.0",
-    "@ui5/webcomponents-react-base": "2.29.0",
-    "@ui5/webcomponents-react-charts": "2.29.0",
+    "@porsche-design-system/components-js": "4.8.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

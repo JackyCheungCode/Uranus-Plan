@@ -1,4 +1,4 @@
-name: Build and deploy SAP Fiori frontend
+name: Build and deploy Porsche PDS frontend
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ on:
       - 'tsconfig.json'
       - 'index.html'
       - 'src/**'
-      - '.github/workflows/build-sap-fiori.yml'
+      - '.github/workflows/build-porsche-pds.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
-          name: uranus-sap-fiori-dist
+          name: uranus-porsche-pds-dist
           path: dist/
           if-no-files-found: error
           retention-days: 7

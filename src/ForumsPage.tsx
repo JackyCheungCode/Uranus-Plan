@@ -97,54 +97,45 @@ function useForumFilters() {
   return context;
 }
 
+function PdsPureButton({ onClick, children, label }: { onClick: () => void; children: string; label: string }) {
+  return React.createElement('p-button-pure', {
+    type: 'button',
+    icon: 'close',
+    'hide-label': 'true',
+    'aria-label': label,
+    onClick
+  }, children);
+}
+
 export function ForumFilterHeader() {
   const { query, setQuery, priority, setPriority } = useForumFilters();
   return (
-    <div className="uranus-filter-header">
-      <FilterBar
-        header={<Title level="H5">渠道筛选</Title>}
-        search={
-          <Input
-            placeholder="搜索论坛、制造商或改装风格"
-            value={query}
-            showClearIcon
-            onInput={(event: any) => setQuery(event.target.value)}
-          />
-        }
-        hideFilterConfiguration
-        hideToggleFiltersButton
-        showClearOnFB
-        onClear={() => { setQuery(''); setPriority('all'); }}
-      >
-        <FilterGroupItem filterKey="priority" label="优先级" active={priority !== 'all'}>
-          <Select value={priority} onChange={(event: any) => setPriority(event.target.value as Priority)}>
-            <Option value="all">全部渠道</Option>
-            <Option value="高">高优先级</Option>
-            <Option value="中">中优先级</Option>
-            <Option value="低">低优先级</Option>
-            <Option value="暂缓">暂缓</Option>
-          </Select>
-        </FilterGroupItem>
-      </FilterBar>
+    <div className="uranus-filter-controls">
+      <label className="uranus-field uranus-field--search">
+        <span>关键词</span>
+        <input
+          type="search"
+          value={query}
+          placeholder="搜索论坛、制造商或改装风格"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </label>
+      <label className="uranus-field uranus-field--priority">
+        <span>优先级</span>
+        <select value={priority} onChange={(event) => setPriority(event.target.value as Priority)}>
+          <option value="all">全部渠道</option>
+          <option value="高">高优先级</option>
+          <option value="中">中优先级</option>
+          <option value="低">低优先级</option>
+          <option value="暂缓">暂缓</option>
+        </select>
+      </label>
+      <button className="uranus-clear-button" type="button" onClick={() => { setQuery(''); setPriority('all'); }}>
+        CLEAR ALL <span aria-hidden="true">↗</span>
+      </button>
     </div>
   );
 }
-
-const ForumNameCell = ({ row }: any) => (
-  <Link href={row.original.url} target="_blank">{row.original.name}</Link>
-);
-
-const ManufacturerCell = ({ row }: any) => {
-  const manufacturers = getMakers(row.original.vehicles);
-  return <Text>{manufacturers.length ? manufacturers.join(' / ') : '多品牌'}</Text>;
-};
-
-const PriorityCell = ({ row }: any) => {
-  const scheme = row.original.priority === '高' ? '5'
-    : row.original.priority === '中' ? '7'
-    : row.original.priority === '低' ? '8' : '10';
-  return <Tag design="Set2" colorScheme={scheme} hideStateIcon>{row.original.priority}</Tag>;
-};
 
 export function ForumsPage() {
   const { query, priority } = useForumFilters();
@@ -157,46 +148,55 @@ export function ForumsPage() {
     })
   })).filter((group) => group.rows.length > 0), [priority, query]);
 
-  const columns = React.useMemo(() => [
-    { Header: '论坛 / 社区', accessor: 'name', width: 190, minWidth: 170, Cell: ForumNameCell },
-    { Header: '制造商', accessor: 'vehicles', width: 220, minWidth: 180, Cell: ManufacturerCell },
-    { Header: '主流改装风格', accessor: 'style', width: 300, minWidth: 220 },
-    { Header: '优先级', accessor: 'priority', width: 120, minWidth: 110, Cell: PriorityCell }
-  ], []);
-
   const visibleTotal = filteredGroups.reduce((sum, group) => sum + group.rows.length, 0);
 
   return (
     <div className="uranus-forum-content">
       <div className="uranus-result-line">
-        <Text>当前显示 {visibleTotal} 个渠道</Text>
+        <span>显示渠道 <strong>{visibleTotal}</strong></span>
+        <span>GLOBAL COMMUNITY SOURCES</span>
       </div>
       {filteredGroups.length === 0 ? (
         <div className="uranus-empty-state">
-          <Title level="H4">没有匹配的渠道</Title>
-          <Text>请调整搜索关键词或优先级筛选条件</Text>
+          <p-heading tag="h3" size="lg">没有匹配的渠道</p-heading>
+          <p-text color="contrast-medium">请调整搜索关键词或优先级筛选条件</p-text>
         </div>
-      ) : filteredGroups.map((group) => (
+      ) : filteredGroups.map((group, groupIndex) => (
         <section className="uranus-forum-section" key={group.title}>
           <div className="uranus-section-heading">
-            <Title level="H3">{group.title}</Title>
-            <Tag design="Set2" colorScheme="8" hideStateIcon>{group.rows.length} 个渠道</Tag>
+            <div>
+              <span className="uranus-section-index">{String(groupIndex + 1).padStart(2, '0')}</span>
+              <p-heading tag="h3" size="lg">{group.title}</p-heading>
+            </div>
+            <span className="uranus-group-count">{String(group.rows.length).padStart(2, '0')} CHANNELS</span>
           </div>
           <div className="uranus-table-scroll">
-            <AnalyticalTable
-              className="uranus-analytical-table"
-              columns={columns}
-              data={group.rows}
-              visibleRows={Math.max(1, group.rows.length)}
-              minRows={Math.max(1, group.rows.length)}
-              visibleRowCountMode="Fixed"
-              rowHeight={52}
-              headerRowHeight={48}
-              scaleWidthMode="Grow"
-              selectionMode="None"
-              alternateRowColor
-              noDataText="暂无匹配渠道"
-            />
+            <table className="uranus-forum-table">
+              <thead>
+                <tr>
+                  <th>论坛 / 社区</th>
+                  <th>制造商</th>
+                  <th>主流改装风格</th>
+                  <th>优先级</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.rows.map((row) => {
+                  const manufacturers = getMakers(row.vehicles);
+                  const priorityClass = row.priority === '高' ? 'priority-high' : row.priority === '中' ? 'priority-medium' : row.priority === '低' ? 'priority-low' : 'priority-deferred';
+                  return (
+                    <tr key={row.name}>
+                      <td className="forum-name">
+                        <a href={row.url} target="_blank" rel="noreferrer">{row.name}</a>
+                      </td>
+                      <td>{manufacturers.length ? manufacturers.join(' / ') : '多品牌'}</td>
+                      <td>{row.style}</td>
+                      <td><span className={`uranus-priority ${priorityClass}`}>{row.priority}</span></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </section>
       ))}
