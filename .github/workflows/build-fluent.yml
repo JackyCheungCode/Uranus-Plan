@@ -1,4 +1,4 @@
-name: Build Fluent UI frontend
+name: Build Fluent UI frontend (retry)
 on:
   push:
     branches: [main]
