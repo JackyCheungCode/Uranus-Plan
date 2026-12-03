@@ -1,23 +1,16 @@
 ---
-title: Channel System
+title: 获客渠道组合与运营标准
 ---
 
-# Channel System
+# 获客渠道组合与运营标准
 
-## Inbound channels
+| 渠道 | 适合客户 | 主要动作 | 核心指标 |
+|---|---|---|---|
+| SEO/独立站 | 主动搜索的进口商、品牌商、车主 | 技术内容、产品页、询盘转化 | 合格询盘率、自然流量商机 |
+| LinkedIn | B2B 决策者 | 目标账户研究、连接、专业触达 | 有效对话率、会议率 |
+| 邮件开发 | 经销商、批发商、品牌商 | 个性化邮件序列 | 回复率、正向回复率、退订率 |
+| 展会 | 区域渠道、行业客户 | 会前预约、现场访谈、会后跟进 | 有效线索、报价机会、订单 |
+| 社媒 | 改装门店、品牌关注者 | 内容教育、互动、私信承接 | 有效询盘、商机转化 |
+| 转介绍 | 已有客户与行业伙伴 | 识别推荐场景、明确合作边界 | 推荐商机、成交率 |
 
-- Organic search and educational content
-- Paid search with conversion tracking
-- Social media and community participation
-- Industry media, events and partner referrals
-- Website inquiries and campaign landing pages
-
-## Outbound channels
-
-- Company and distributor directories
-- Professional networks and role-based prospecting
-- Trade and import intelligence from lawful sources
-- Industry exhibitions and association directories
-- Personalized business email and direct contact
-
-Assess channels by qualified opportunity rate, cost, commercial fit and repeatability—not raw lead volume alone.
+渠道预算按合格商机成本、成交周期、贡献毛利、回款风险分配，不按曝光量单独决策。
