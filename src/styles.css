@@ -1,3 +1,13 @@
 :root{font-family:'Segoe UI',sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html,body,#root{margin:0;min-height:100%}
-.vehicle-maker-cell{display:flex;align-items:center;gap:8px;min-width:240px}.vehicle-maker-cell .fui-Avatar{flex:0 0 auto;border:1px solid #e1e5e9}.vehicle-maker-cell span{overflow-wrap:anywhere}
-.forum-directory-table{width:100%;table-layout:auto}.forum-directory-table th,.forum-directory-table td{white-space:normal!important;overflow-wrap:anywhere;word-break:normal;vertical-align:middle;min-width:110px}.forum-directory-table th:first-child,.forum-directory-table td:first-child{min-width:150px}.forum-directory-table th:nth-child(2),.forum-directory-table td:nth-child(2){min-width:300px}.forum-directory-table th:nth-child(3),.forum-directory-table td:nth-child(3){min-width:190px}.forum-directory-table th:last-child,.forum-directory-table td:last-child{min-width:90px}
+.vehicle-maker-cell{display:flex;align-items:center;gap:8px;min-width:280px;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important}
+.vehicle-maker-cell .fui-Avatar{flex:0 0 auto;border:1px solid #e1e5e9}.vehicle-maker-cell span{white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important}
+.forum-directory-table{width:max-content!important;min-width:100%;table-layout:auto}
+.forum-directory-table th,.forum-directory-table td{white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;vertical-align:middle;min-width:110px;max-width:none!important;text-overflow:clip!important}
+.forum-directory-table th:first-child,.forum-directory-table td:first-child{min-width:150px}.forum-directory-table th:nth-child(2),.forum-directory-table td:nth-child(2){min-width:320px}.forum-directory-table th:nth-child(3),.forum-directory-table td:nth-child(3){min-width:190px}.forum-directory-table th:last-child,.forum-directory-table td:last-child{min-width:90px}
+@media (max-width:760px){
+ .uranus-mobile-menu{display:inline-flex!important;margin-left:auto!important;position:relative;z-index:30}
+ .uranus-mobile-sidebar{display:block!important;position:fixed!important;z-index:29!important;top:64px!important;left:0!important;width:min(320px,86vw)!important;height:calc(100dvh - 64px)!important;overflow-y:auto!important;transform:translateX(-105%)!important;visibility:hidden!important;transition:transform .22s ease,visibility .22s ease!important;box-shadow:0 8px 28px rgba(0,0,0,.18)!important;background:#fff!important}
+ .uranus-mobile-sidebar.is-open{transform:translateX(0)!important;visibility:visible!important}
+ .uranus-mobile-backdrop{display:block!important;position:fixed!important;inset:64px 0 0!important;z-index:28!important;background:rgba(0,0,0,.28)!important}
+}
+@media (min-width:761px){.uranus-mobile-menu{display:none!important}.uranus-mobile-backdrop{display:none!important}.uranus-mobile-sidebar{display:block!important;transform:none!important;visibility:visible!important}}
