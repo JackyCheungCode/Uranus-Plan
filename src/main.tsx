@@ -71,11 +71,11 @@ function App() {
   ];
   return <div className={styles.app}>
     <header className={styles.header}><Text className={styles.brand}>URANUS</Text><Badge appearance="outline" color="informative">STRATEGY WORKSPACE</Badge><Text className={styles.headerMeta}>MICROSOFT FLUENT UI · V1.1</Text></header>
-    <div className={styles.layout}><aside className={styles.sidebar}><Nav selectedValue={active} onNavItemSelect={(_, data) => setActive(data.value as PageKey)} aria-label="主导航">
+    <div className={styles.layout}><aside className={styles.sidebar}><Caption1 className="sidebar-kicker">WORKSPACE NAVIGATION</Caption1><Nav className="uranus-sidebar-nav" selectedValue={active} onNavItemSelect={(_, data) => setActive(data.value as PageKey)} aria-label="主导航">
         <NavCategory value="marketing"><NavCategoryItem icon={<Globe24Regular />}>营销途径</NavCategoryItem><NavSubItemGroup><NavSubItem value="marketing-forums">改装论坛</NavSubItem></NavSubItemGroup></NavCategory>
         <NavCategory value="workspace"><NavCategoryItem icon={<AppsList24Regular />}>企业资料</NavCategoryItem><NavSubItemGroup>{navItems.map(item => <NavSubItem key={item.key} value={item.key}>{item.label}</NavSubItem>)}</NavSubItemGroup></NavCategory>
       </Nav></aside>
-      <main className={styles.main}><section className={styles.hero}><Caption1 className={styles.eyebrow}>{current.eyebrow}</Caption1><Title1>{current.title}</Title1><Body1 className={styles.intro}>{current.intro}</Body1><div className="action-row"><Button appearance="primary" icon={<ArrowUpRight24Regular />} onClick={() => setActive('business')}>查看业务流程</Button><Button appearance="secondary" onClick={() => setActive('products')}>浏览产品矩阵</Button></div></section>
+      <main className={styles.main}><section className={styles.hero}><Caption1 className={styles.eyebrow}>{current.eyebrow}</Caption1><Title1>{current.title}</Title1><Body1 className={styles.intro}>{current.intro}</Body1>{active !== 'marketing-forums' && <div className="action-row"><Button appearance="primary" icon={<ArrowUpRight24Regular />} onClick={() => setActive('business')}>查看业务流程</Button><Button appearance="secondary" onClick={() => setActive('products')}>浏览产品矩阵</Button></div>}</section>
         <Divider />{renderPage()}
         <footer className={styles.footer}>URANUS · GLOBAL WHEEL BUSINESS · FLUENT UI REACT V9 · ARCHITECTURE BASELINE V1.1</footer>
       </main>
