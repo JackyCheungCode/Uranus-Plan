@@ -1,4 +1,4 @@
-name: Build and deploy Fluent UI frontend
+name: Build and deploy SAP Fiori frontend
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ on:
       - 'tsconfig.json'
       - 'index.html'
       - 'src/**'
-      - '.github/workflows/build-fluent.yml'
+      - '.github/workflows/build-sap-fiori.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
-          name: uranus-fluent-dist
+          name: uranus-sap-fiori-dist
           path: dist/
           if-no-files-found: error
           retention-days: 7
