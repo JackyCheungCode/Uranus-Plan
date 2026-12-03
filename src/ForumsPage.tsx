@@ -1,6 +1,17 @@
 import * as React from 'react';
-import { Avatar, Badge, Caption1, Card, Input, Link, Tab, TabList, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Text, Title2, makeStyles, tokens } from '@fluentui/react-components';
-import { Search24Regular } from '@fluentui/react-icons';
+import {
+  AnalyticalTable,
+  Avatar,
+  FilterBar,
+  FilterGroupItem,
+  Input,
+  Link,
+  Option,
+  Select,
+  Tag,
+  Text,
+  Title
+} from '@ui5/webcomponents-react';
 
 type Forum = { name: string; url: string; vehicles: string; style: string; priority: string };
 const groups: { title: string; rows: Forum[] }[] = [
@@ -58,69 +69,151 @@ const groups: { title: string; rows: Forum[] }[] = [
   ]}
 ];
 
-const useStyles = makeStyles({
-  controlPanel: { padding: tokens.spacingVerticalL, marginBottom: tokens.spacingVerticalXXL, borderRadius: tokens.borderRadiusLarge, border: `1px solid ${tokens.colorNeutralStroke2}`, backgroundColor: tokens.colorNeutralBackground1, boxShadow: tokens.shadow2 },
-  toolbar: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalL, marginBottom: tokens.spacingVerticalM, '@media (max-width: 640px)': { alignItems: 'stretch', flexDirection: 'column' } },
-  search: { width: 'min(100%, 360px)', '@media (max-width: 640px)': { width: '100%' } },
-  tabs: { overflowX: 'auto', maxWidth: '100%' },
-  resultLine: { display: 'flex', justifyContent: 'flex-end', marginTop: tokens.spacingVerticalM, color: tokens.colorNeutralForeground3 },
-  section: { marginTop: tokens.spacingVerticalXXL },
-  sectionHeading: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, marginBottom: tokens.spacingVerticalM },
-  tableFrame: { border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, backgroundColor: tokens.colorNeutralBackground1, overflow: 'hidden', boxShadow: tokens.shadow2 },
-  tableScroll: { width: '100%', overflowX: 'auto', overscrollBehaviorX: 'contain', scrollbarWidth: 'auto' },
-  table: { width: '100%', tableLayout: 'auto' },
-  sectionCaption: { color: tokens.colorNeutralForeground3 },
-  emptyState: { padding: tokens.spacingVerticalXXL, textAlign: 'center', border: `1px dashed ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, backgroundColor: tokens.colorNeutralBackground1 }
-});
 
 const makerCatalog:{name:string;domain:string;terms:string[]}[]=[
 {name:'BMW',domain:'bmw.com',terms:['宝马','Bimmer']},{name:'Audi',domain:'audi.com',terms:['奥迪','Audi']},{name:'Volkswagen',domain:'vw.com',terms:['高尔夫','Jetta','VW']},{name:'Mercedes-Benz',domain:'mercedes-benz.com',terms:['奔驰','Mercedes','Benz']},{name:'Porsche',domain:'porsche.com',terms:['保时捷','Porsche']},{name:'Ford',domain:'ford.com',terms:['福特','Ford','野马','F-150']},{name:'Chevrolet',domain:'chevrolet.com',terms:['科迈罗','克尔维特','Corvette','Camaro']},{name:'Dodge',domain:'dodge.com',terms:['道奇','Dodge','Challenger','Charger']},{name:'Subaru',domain:'subaru.com',terms:['斯巴鲁','Subaru','WRX','BRZ']},{name:'Nissan',domain:'nissanusa.com',terms:['日产','Nissan','GT-R','350Z','370Z']},{name:'Toyota',domain:'toyota.com',terms:['丰田','Toyota','GR86']},{name:'Honda',domain:'automobiles.honda.com',terms:['本田','Honda','Civic','S2000']},{name:'Acura',domain:'acura.com',terms:['讴歌','Acura','NSX','TLX']},{name:'Lexus',domain:'lexus.com',terms:['雷克萨斯','Lexus']},{name:'Mitsubishi',domain:'mitsubishi-motors.com',terms:['三菱','Mitsubishi','Evo']},{name:'Mazda',domain:'mazda.com',terms:['马自达','Mazda','MX-5']},{name:'Tesla',domain:'tesla.com',terms:['特斯拉','Tesla','Model 3','Model Y']},{name:'Jeep',domain:'jeep.com',terms:['Jeep','Wrangler']}
 ];
 function getMakers(vehicles:string){return makerCatalog.filter(m=>m.terms.some(t=>vehicles.toLowerCase().includes(t.toLowerCase())));}
 
-export function ForumsPage() {
-  const styles = useStyles();
+
+type Priority = 'all' | '高' | '中' | '低' | '暂缓';
+type ForumFilterContextValue = {
+  query: string;
+  setQuery: React.Dispatch<React.SetStateAction<string>>;
+  priority: Priority;
+  setPriority: React.Dispatch<React.SetStateAction<Priority>>;
+};
+const ForumFilterContext = React.createContext<ForumFilterContextValue | null>(null);
+
+export function ForumFilterProvider({ children }: { children: React.ReactNode }) {
   const [query, setQuery] = React.useState('');
-  const [priority, setPriority] = React.useState('all');
-  const normalizedQuery = query.trim().toLocaleLowerCase();
-  const filteredGroups = groups.map(group => ({
+  const [priority, setPriority] = React.useState<Priority>('all');
+  const value = React.useMemo(() => ({ query, setQuery, priority, setPriority }), [query, priority]);
+  return <ForumFilterContext.Provider value={value}>{children}</ForumFilterContext.Provider>;
+}
+
+function useForumFilters() {
+  const context = React.useContext(ForumFilterContext);
+  if (!context) throw new Error('ForumFilterProvider is missing');
+  return context;
+}
+
+export function ForumFilterHeader() {
+  const { query, setQuery, priority, setPriority } = useForumFilters();
+  return (
+    <div className="uranus-filter-header">
+      <FilterBar
+        header={<Title level="H5">渠道筛选</Title>}
+        search={
+          <Input
+            placeholder="搜索论坛、品牌、车型或风格"
+            value={query}
+            showClearIcon
+            onInput={(event: any) => setQuery(event.target.value)}
+          />
+        }
+        hideFilterConfiguration
+        hideToggleFiltersButton
+        showClearOnFB
+        onClear={() => { setQuery(''); setPriority('all'); }}
+      >
+        <FilterGroupItem filterKey="priority" label="优先级" active={priority !== 'all'}>
+          <Select value={priority} onChange={(event: any) => setPriority(event.target.value as Priority)}>
+            <Option value="all">全部渠道</Option>
+            <Option value="高">高优先级</Option>
+            <Option value="中">中优先级</Option>
+            <Option value="低">低优先级</Option>
+            <Option value="暂缓">暂缓</Option>
+          </Select>
+        </FilterGroupItem>
+      </FilterBar>
+    </div>
+  );
+}
+
+const ForumNameCell = ({ row }: any) => (
+  <Link href={row.original.url} target="_blank">{row.original.name}</Link>
+);
+
+const VehicleCell = ({ row }: any) => {
+  const makers = getMakers(row.original.vehicles);
+  return (
+    <div className="uranus-maker-cell">
+      {makers.map((maker) => (
+        <Avatar
+          key={maker.name}
+          size="XS"
+          shape="Circle"
+          image={`https://logo.clearbit.com/${maker.domain}`}
+          accessibleName={maker.name}
+        />
+      ))}
+      <Text>{row.original.vehicles}</Text>
+    </div>
+  );
+};
+
+const PriorityCell = ({ row }: any) => {
+  const scheme = row.original.priority === '高' ? '5'
+    : row.original.priority === '中' ? '7'
+    : row.original.priority === '低' ? '8' : '10';
+  return <Tag design="Set2" colorScheme={scheme} hideStateIcon>{row.original.priority}</Tag>;
+};
+
+export function ForumsPage() {
+  const { query, priority } = useForumFilters();
+  const filteredGroups = React.useMemo(() => groups.map((group) => ({
     ...group,
-    rows: group.rows.filter(row => {
+    rows: group.rows.filter((row) => {
       const matchesPriority = priority === 'all' || row.priority === priority;
       const searchable = `${row.name} ${row.vehicles} ${row.style} ${row.priority}`.toLocaleLowerCase();
-      return matchesPriority && (!normalizedQuery || searchable.includes(normalizedQuery));
+      return matchesPriority && (!query.trim() || searchable.includes(query.trim().toLocaleLowerCase()));
     })
-  })).filter(group => group.rows.length > 0);
+  })).filter((group) => group.rows.length > 0), [priority, query]);
+
+  const columns = React.useMemo(() => [
+    { Header: '论坛 / 社区', accessor: 'name', width: 190, minWidth: 170, Cell: ForumNameCell },
+    { Header: '目标车系 / 制造商', accessor: 'vehicles', width: 410, minWidth: 340, Cell: VehicleCell },
+    { Header: '主流改装风格', accessor: 'style', width: 300, minWidth: 220 },
+    { Header: '优先级', accessor: 'priority', width: 120, minWidth: 110, Cell: PriorityCell }
+  ], []);
+
   const visibleTotal = filteredGroups.reduce((sum, group) => sum + group.rows.length, 0);
 
-  return <>
-    <Card className={styles.controlPanel} appearance="outline">
-      <div className={styles.toolbar}>
-        <div>
-          <Text weight="semibold" size={400}>渠道筛选</Text>
-          <Caption1 block>按论坛名称、目标车系或改装风格查找</Caption1>
-        </div>
-        <Input className={styles.search} value={query} onChange={(_, data) => setQuery(data.value)} contentBefore={<Search24Regular />} placeholder="搜索论坛、品牌、车型或风格" aria-label="搜索论坛目录" />
+  return (
+    <div className="uranus-forum-content">
+      <div className="uranus-result-line">
+        <Text>当前显示 {visibleTotal} 个渠道</Text>
       </div>
-      <TabList className={styles.tabs} selectedValue={priority} onTabSelect={(_, data) => setPriority(String(data.value))} size="medium">
-        <Tab value="all">全部渠道</Tab>
-        <Tab value="高">高优先级</Tab>
-        <Tab value="中">中优先级</Tab>
-        <Tab value="低">低优先级</Tab>
-        <Tab value="暂缓">暂缓</Tab>
-      </TabList>
-      <div className={styles.resultLine}><Caption1>当前显示 {visibleTotal} 个渠道</Caption1></div>
-    </Card>
-    {filteredGroups.length === 0 ? <Card className={styles.emptyState} appearance="outline"><Text weight="semibold">没有匹配的渠道</Text><Caption1 block>请调整搜索关键词或优先级筛选条件</Caption1></Card> : filteredGroups.map(group => <section className={styles.section} key={group.title}>
-      <div className={styles.sectionHeading}><Title2>{group.title}</Title2><Badge appearance="tint" color="informative">{group.rows.length} 个渠道</Badge></div>
-      <div className={styles.tableFrame}><div className={styles.tableScroll}>
-        <Table className={`${styles.table} forum-directory-table`} aria-label={group.title}>
-          <TableHeader><TableRow><TableHeaderCell>论坛 / 社区</TableHeaderCell><TableHeaderCell>目标车系 / 制造商</TableHeaderCell><TableHeaderCell>主流改装风格</TableHeaderCell><TableHeaderCell>优先级</TableHeaderCell></TableRow></TableHeader>
-          <TableBody>{group.rows.map(row => <TableRow key={row.name}>
-            <TableCell><Link href={row.url} target="_blank">{row.name}</Link></TableCell><TableCell><div className="vehicle-maker-cell">{getMakers(row.vehicles).map(maker => <Avatar key={maker.name} name={maker.name} size={24} shape="circular" image={{ src: `https://logo.clearbit.com/${maker.domain}` }} />)}<span>{row.vehicles}</span></div></TableCell><TableCell>{row.style}</TableCell><TableCell><Badge appearance="tint" color={row.priority === '高' ? 'success' : row.priority === '暂缓' ? 'danger' : row.priority === '中' ? 'informative' : 'subtle'}>{row.priority}</Badge></TableCell>
-          </TableRow>)}</TableBody>
-        </Table>
-      </div></div>
-    </section>)}
-  </>;
+      {filteredGroups.length === 0 ? (
+        <div className="uranus-empty-state">
+          <Title level="H4">没有匹配的渠道</Title>
+          <Text>请调整搜索关键词或优先级筛选条件</Text>
+        </div>
+      ) : filteredGroups.map((group) => (
+        <section className="uranus-forum-section" key={group.title}>
+          <div className="uranus-section-heading">
+            <Title level="H3">{group.title}</Title>
+            <Tag design="Set2" colorScheme="8" hideStateIcon>{group.rows.length} 个渠道</Tag>
+          </div>
+          <div className="uranus-table-scroll">
+            <AnalyticalTable
+              className="uranus-analytical-table"
+              columns={columns}
+              data={group.rows}
+              visibleRows={Math.max(1, group.rows.length)}
+              minRows={Math.max(1, group.rows.length)}
+              visibleRowCountMode="Fixed"
+              rowHeight={52}
+              headerRowHeight={48}
+              scaleWidthMode="Grow"
+              selectionMode="None"
+              alternateRowColor
+              noDataText="暂无匹配渠道"
+            />
+          </div>
+        </section>
+      ))}
+    </div>
+  );
 }
