@@ -144,9 +144,10 @@ const VehicleCell = ({ row }: any) => {
           key={maker.name}
           size="XS"
           shape="Circle"
-          image={`https://logo.clearbit.com/${maker.domain}`}
           accessibleName={maker.name}
-        />
+        >
+          <img slot="image" src={`https://logo.clearbit.com/${maker.domain}`} alt="" />
+        </Avatar>
       ))}
       <Text>{row.original.vehicles}</Text>
     </div>
