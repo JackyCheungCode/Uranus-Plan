@@ -80,7 +80,7 @@ export function ForumsPage() {
     {groups.map(group => <section className={styles.section} key={group.title}>
       <div className={styles.sectionHeading}><Title2>{group.title}</Title2><Caption1 className={styles.sectionCaption}>{group.rows.length} 个渠道</Caption1></div>
       <div className={styles.tableFrame}><div className={styles.tableScroll}>
-        <Table className={styles.table} aria-label={group.title}>
+        <Table className={`${styles.table} forum-directory-table`} aria-label={group.title}>
           <TableHeader><TableRow><TableHeaderCell>论坛 / 社区</TableHeaderCell><TableHeaderCell>目标车型</TableHeaderCell><TableHeaderCell>常见 PCD / 中心孔</TableHeaderCell><TableHeaderCell>常见轮毂尺寸</TableHeaderCell><TableHeaderCell>主流风格</TableHeaderCell><TableHeaderCell>优先级</TableHeaderCell></TableRow></TableHeader>
           <TableBody>{group.rows.map(row => <TableRow key={row.name}>
             <TableCell><Link href={row.url} target="_blank">{row.name}</Link></TableCell><TableCell>{row.vehicles}</TableCell><TableCell>{row.fitment}</TableCell><TableCell>{row.sizes}</TableCell><TableCell>{row.style}</TableCell><TableCell><Badge appearance="tint" color={row.priority === '高' ? 'success' : row.priority === '暂缓' ? 'danger' : row.priority === '中' ? 'informative' : 'subtle'}>{row.priority}</Badge></TableCell>
