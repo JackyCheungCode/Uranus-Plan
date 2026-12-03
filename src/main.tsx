@@ -34,7 +34,7 @@ function App() {
     <div className="uranus-app">
       <NavigationLayout
         mode="Auto"
-        header={<ShellBar primaryTitle="URANUS" />}
+        header={<ShellBar primaryTitle="URANUS" showMenuButton onMenuButtonClick={() => setSidebarVisible((visible) => !visible)} />}
         sideContent={sidebarVisible ? sideNavigation : undefined}
       >
         <ForumFilterProvider>
