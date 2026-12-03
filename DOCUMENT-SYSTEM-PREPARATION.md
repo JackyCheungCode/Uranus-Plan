@@ -1,6 +1,6 @@
 # URANUS 文档系统 — 前期准备与技术基线
 
-> 版本：V0.2  
+> 版本：V0.3  
 > 日期：2026-12-03  
 > 阶段：Pre-development / 前期准备  
 > 项目仓库：JackyCheungCode/Uranus-Plan  
@@ -481,3 +481,222 @@ Uranus-Plan/
 当前阶段只完成了产品边界、技术方案和安全架构准备。尚未配置 Cloudflare Access、身份提供商、成员名单或新的 React 工程。现有 `uranus-plan.pages.dev` 不能在完成访问保护和未授权访问测试之前被视为内部文档系统生产环境。
 
 下一阶段应先完成身份提供商与授权成员信息确认，然后配置并验证 Cloudflare Access；之后再搭建 Fluent UI 工程与只读文档 MVP。
+
+
+---
+
+# V0.3 决策补充：Cloudflare Access 邮件验证码认证
+
+> 身份认证方式已确认：普通企业邮箱 + Cloudflare Access One-time PIN（OTP）。本节为当前认证与部署配置基线。
+
+## 20. 身份认证决策
+
+采用 Cloudflare Access 内置 **One-time PIN（邮件一次性验证码）**。员工访问内部文档站点时，输入已获授权的邮箱地址，Cloudflare 向该邮箱发送一次性验证码；验证通过后才允许访问站点。
+
+认证流程：
+
+`打开内部文档站点 → 输入授权邮箱 → 接收 Cloudflare OTP → 输入验证码 → Access 校验 Allow Policy → 进入文档系统`
+
+已确认的 OTP 行为：
+
+- OTP 为单次使用验证码。
+- 验证码在请求后 10 分钟过期。
+- 请求新验证码会使之前的验证码失效。
+- 只有符合 Access Allow Policy 的邮箱才会收到有效验证码。
+- 未获授权的邮箱不会收到验证码；登录页仍可能显示通用的“已发送”提示，以避免泄露成员名单。
+- 邮件安全网关若自动扫描/打开验证码邮件，可能提前消耗验证码。
+
+参考：https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/
+
+## 21. 授权成员管理策略
+
+### 21.1 首期采用精确邮箱白名单
+
+当前尚未提供企业邮箱域名，也未确认所有同域邮箱是否都应拥有访问权。因此首期必须使用 **逐个邮箱地址授权**，不使用整个邮箱域名放行。
+
+Access Allow Policy 的规则结构：
+
+| 规则 | 配置 |
+|---|---|
+| Action | Allow |
+| Include | Email = 管理员逐一批准的具体邮箱地址 |
+| Require | Login Method = One-time PIN |
+| Exclude | 离职、停用或临时撤销访问的邮箱地址（需要时） |
+
+逻辑应为：
+
+`(邮箱地址属于授权名单) AND (认证方式为 One-time PIN)`
+
+关键配置约束：
+
+- 不得把 `Everyone` 作为 Include。
+- 不得只把 `Login Methods = One-time PIN` 放入 Include；这会允许任何能使用 OTP 的邮箱匹配策略。
+- 不得把企业邮箱域名直接作为 Include，除非管理员明确批准该域名下所有邮箱都可访问。
+- 邮箱地址必须由管理员核实后录入；员工自行输入邮箱不构成授权。
+- 首期不使用 IdP Group / SCIM，因为当前未接入企业身份提供商。
+
+### 21.2 成员生命周期
+
+| 场景 | 管理动作 |
+|---|---|
+| 新员工入职 | 管理员核实邮箱并加入 Allow Policy |
+| 邮箱变更 | 先添加并测试新邮箱，再移除旧邮箱 |
+| 员工离职 | 立即从 Allow Policy 删除邮箱，并撤销该应用现有 Access token |
+| 临时外部协作 | 默认不授权；确需访问时单独批准具体邮箱，结束后撤销 |
+| 管理员变更 | 至少保留两名经过授权的系统管理员，避免唯一管理员失联 |
+
+建议建立一份不存放于公开仓库的成员授权台账，记录：邮箱、成员身份、授权人、授权日期、状态、撤销日期。该台账不应提交到公开 Git 仓库或前端构建目录。
+
+### 21.3 OTP 邮件投递
+
+如企业邮件安全网关会拦截、限流或扫描验证码邮件，应将以下发件信息加入允许名单：
+
+- 发件域名：`notify.cloudflare.com`
+- 发件地址：`noreply@notify.cloudflare.com`
+- Cloudflare 文档列出的邮件发送 IP：
+  - `104.30.16.2`
+  - `104.30.16.3`
+  - `104.30.16.4`
+  - `104.30.16.5`
+  - `104.30.16.6`
+  - `104.30.16.7`
+
+如出现验证码已使用但用户尚未输入的情况，先排查邮件安全产品的链接扫描；必要时允许上述发件地址/域名免于自动链接检查。IP 列表以 Cloudflare 当前文档为准。
+
+## 22. Cloudflare Access 配置步骤
+
+### 22.1 当前账户状态检查结果
+
+已对项目使用的 Cloudflare 账户执行只读检查。Cloudflare Access API 返回：
+
+`access.api.error.not_enabled: Access is not enabled. Visit the Access dashboard and click Enable Access.`
+
+因此，**当前账户的 Access 尚未启用**。尚未创建 OTP Identity Provider、Access Application 或 Allow Policy；本次没有对账户进行任何写入操作。
+
+### 22.2 启用 Zero Trust / Access
+
+由账户管理员在 Cloudflare Dashboard 操作：
+
+1. 登录 Cloudflare Dashboard，选择 URANUS 项目所在账户。
+2. 进入 Zero Trust / Cloudflare One 控制台。
+3. 按界面提示启用 Zero Trust / Access，并完成组织初始化。
+4. 如系统要求设置 Zero Trust team name / team domain，选择一个可长期使用、便于内部管理的名称。
+5. 确认管理员账号可以进入 Zero Trust 控制台。
+
+注意：启用 Access 是账户级配置。完成后再继续添加身份提供商和应用，不要在未确认账户归属时创建重复组织。
+
+### 22.3 添加 One-time PIN Identity Provider
+
+在 Zero Trust 控制台：
+
+1. 打开 `Integrations → Identity providers`。
+2. 选择 `Add new identity provider`。
+3. 选择 `One-time PIN`。
+4. 保存并确认身份提供商列表中出现 One-time PIN。
+
+对应 API 资源类型为 `onetimepin`，配置为空对象。不要把 OTP 邮件发件配置误认为企业 SMTP；Cloudflare 负责发送 OTP 邮件。
+
+参考：https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/
+
+### 22.4 创建内部文档站点 Access Application
+
+在 `Access controls → Applications`：
+
+1. 选择 `Create new application`。
+2. 选择 `Self-hosted and private`。
+3. 选择 `Add public hostname`。
+4. 添加生产主机名 `uranus-plan.pages.dev`。
+5. 选择已启用的 One-time PIN 登录方式。
+6. 关联第 21 节定义的邮箱白名单 Allow Policy。
+7. 确认没有 Bypass 或面向 Everyone 的 Allow 规则。
+8. 保存应用。
+
+Cloudflare Access 应用默认拒绝未匹配 Allow Policy 的请求。只有通过明确 Allow Policy 的用户才可访问。
+
+参考：https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/
+
+### 22.5 Pages 主域名与预览部署必须分别保护
+
+Pages 预览部署默认公开，且预览部署保护设置不会自动保护项目的主 `pages.dev` 域名或自定义域名。
+
+对 `uranus-plan` 项目必须分别完成：
+
+- 生产项目主域名：`uranus-plan.pages.dev`
+- 哈希预览部署域名：`<hash>.uranus-plan.pages.dev`
+- 分支别名：如 `<branch>.uranus-plan.pages.dev`
+- 如未来绑定自定义域名：每一个自定义域名都必须建立独立匹配的 Access 应用/策略。
+
+Pages 项目设置中启用预览部署 Access Policy，并检查 Cloudflare 自动创建的预览应用。随后按 Cloudflare 当前 Pages Known Issues 文档，单独保护项目的 `*.pages.dev` 主域名；完成后再次检查预览策略仍然存在且有效。不要把“预览保护已启用”误认为主域名也已受保护。
+
+官方说明：
+- https://developers.cloudflare.com/pages/configuration/preview-deployments/
+- https://developers.cloudflare.com/pages/platform/known-issues/
+
+### 22.6 会话设置建议
+
+首期采用 Cloudflare Access 会话管理，不自行在前端实现登录 Cookie 或密码认证。
+
+- 初始 Session Duration 建议按一个工作日设置，并在试运行中评估便利性与风险。
+- OTP 本身的 10 分钟有效期不等于应用会话有效期。
+- 用户退出或会话过期后，需要重新通过 Access 认证。
+- 离职或紧急撤销权限时，移除邮箱授权并撤销应用 token；不能仅依赖等待会话自然过期。
+
+最终 Session Duration 应由管理员在 Access 应用设置中确认，并在验收记录中登记。
+
+## 23. 重要安全边界
+
+邮件 OTP 证明用户能够访问某个邮箱，不等同于企业级多因素认证，也不代表邮箱本身没有被盗用。首期采用 OTP 是在当前约束下的简化身份认证方案。
+
+最低安全要求：
+
+- 所有员工邮箱必须启用邮箱服务自身提供的 MFA（如可用）。
+- 不允许多人共用一个登录邮箱。
+- 管理员邮箱必须启用 MFA，并至少保留两名管理员。
+- 对客户图纸、合同、报价、供应商成本等高度敏感资料，首期建议先不迁入；待身份安全、权限分层与审计机制进一步确认后再开放。
+- Cloudflare Access 负责站点入口认证；它不会自动替代 GitHub 仓库权限管理。GitHub 仓库仍需单独限制访问。
+- 静态站点中的文档、搜索索引和附件都属于可访问内容，必须统一通过 Access 保护；不能将文件放到公开 URL。
+- 不把任何 API Token、验证码、用户名单或敏感业务数据写入前端代码、Git 仓库或浏览器存储。
+
+## 24. 上线验收测试
+
+| 测试场景 | 预期结果 |
+|---|---|
+| 未登录打开生产域名 | 显示 Access 登录页面，不返回文档内容 |
+| 输入授权邮箱 | 收到 Cloudflare OTP |
+| 输入正确且未过期验证码 | 进入文档系统 |
+| 输入错误/过期验证码 | 拒绝登录 |
+| 输入未授权邮箱 | 不获得有效验证码或访问权限 |
+| 授权邮箱登录后直接打开 Markdown/附件 URL | 受同一 Access 策略保护 |
+| 未授权邮箱直接请求文档/搜索索引/附件 | 被拒绝 |
+| 打开哈希预览 URL | 先经过 Access 认证 |
+| 打开分支别名 URL | 先经过 Access 认证 |
+| 打开项目主 `pages.dev` 域名 | 先经过 Access 认证 |
+| 移除成员授权并撤销 token | 后续访问被拒绝 |
+| 邮件安全网关扫描 OTP | 不应提前消耗验证码；若发生则按邮件网关规则排查 |
+
+验收时必须使用至少两个邮箱：一个授权测试邮箱和一个未授权测试邮箱。不能只用管理员账号验证“能登录”就宣布安全配置完成。
+
+## 25. 当前实施状态与后续顺序
+
+| 项目 | 状态 |
+|---|---|
+| 认证方式决策 | 已确认：Email OTP |
+| Cloudflare Access 启用状态 | 未启用（API 检查确认） |
+| OTP Identity Provider | 尚未创建 |
+| 授权邮箱名单 | 尚未收集 |
+| 生产 Access Application | 尚未创建 |
+| 邮箱 Allow Policy | 尚未创建 |
+| Pages 预览保护 | 尚未验证 |
+| Pages 主域名保护 | 尚未验证 |
+| 登录与拒绝测试 | 尚未执行 |
+
+下一步按顺序实施：
+
+1. 管理员在 Cloudflare Dashboard 启用 Zero Trust / Access。
+2. 提供首批授权成员的具体邮箱地址。
+3. 建立 OTP Identity Provider 与精确邮箱 Allow Policy。
+4. 保护生产主域名、预览部署和所有别名。
+5. 用授权邮箱和未授权邮箱完成端到端测试。
+6. 安全验收通过后，才将内部文档构建并部署到 Pages。
+
+本次更新只完善了方案并记录账户检查结果，没有启用 Access、没有更改生产站点，也没有创建或授权任何用户。
