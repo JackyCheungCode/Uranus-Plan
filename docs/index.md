@@ -1,20 +1,34 @@
 ---
-title: Playbook Overview
+title: 运营手册总览
 slug: /
 ---
 
-# URANUS Global Growth Playbook
+# URANUS 轮毂业务运营手册
 
-This workspace organizes the knowledge, procedures and operating standards required to develop URANUS globally.
+本手册用于统一轮毂行业外贸业务的市场开发、客户管理、产品技术、商务报价、订单交付和团队管理方法。适用对象包括管理者、销售、市场、产品、采购、供应链及质量岗位。
 
-## How to use this workspace
+## 使用规则
 
-- **Management** uses the playbook to align priorities, assign ownership and review outcomes.
-- **Supervisors** translate strategy into team plans, operating procedures and quality standards.
-- **Execution teams** use the relevant procedures, templates and checklists to complete daily work.
+1. **先识别业务线**：每个客户、询盘和商机必须归属 BRAND、OEM/ODM、GLOBAL SUPPLY 或 PERSONAL CUSTOMIZATION。
+2. **先确认事实再承诺**：车型适配、载荷、认证、交期、价格、产能和质量要求必须有证据或经责任岗位确认。
+3. **关键节点必须留档**：客户需求、技术版本、报价版本、样品确认、订单评审、检验结果和变更记录不得只保存在个人聊天记录中。
+4. **文件是执行标准**：遇到例外先升级审批，不得自行跳过技术、质量、财务或合规检查。
+5. **版本受控**：正式文件需有编号、负责人、生效日期、版本号和修订记录。
 
-## Operating modules
+## 四大业务线
 
-The navigation groups the playbook into strategy, website growth, social media, lead generation, qualification, sales operations, customer management, SOP and performance review.
+| 业务线 | 核心客户 | 核心交付 |
+|---|---|---|
+| BRAND 品牌业务 | 经销商、零售商、改装门店、区域代理 | 品牌产品、渠道支持、产品资料与售后 |
+| OEM/ODM 定制制造 | 品牌商、批发商、汽车改装品牌 | 设计开发、工程验证、样品、量产与质量文件 |
+| GLOBAL SUPPLY 全球供应 | 进口商、批发商、采购公司、项目客户 | 多品类供应整合、供应商管理、采购与交付 |
+| PERSONAL CUSTOMIZATION 个人定制 | 个人车主、改装工作室 | 车型核验、个性化方案、单套/小批量定制与安装支持 |
 
-> This initial release establishes the information architecture and publishing workflow. Internal strategy and customer-sensitive materials will be added only after repository privacy and access controls are in place.
+## 推荐工作路径
+
+- 新员工：战略与业务 → 产品技术 → 获客 → 客户筛选 → 销售流程 → 岗位 SOP。
+- 销售人员：客户开发 → 客户资格确认 → 技术需求收集 → 报价 → 商务谈判 → 订单交接。
+- 产品/工程人员：参数确认 → 图纸评审 → 适配与载荷核验 → 样品验证 → 量产批准。
+- 管理者：业务线目标 → 漏斗与利润 → 交付质量 → 客户留存 → 月度复盘。
+
+> 本手册是内部作业框架。具体产品参数、法规认证和检验限值须以目标市场法规、客户批准图纸、适用标准及经批准的产品技术文件为准；不得将示例值当作产品承诺。
