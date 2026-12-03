@@ -1,13 +1,20 @@
 ---
-title: Content Operations
+title: 社媒内容生产与发布 SOP
 ---
 
-# Content Operations
+# 社媒内容生产与发布 SOP
 
-Every content item should have an owner, audience, business line, channel, objective, asset rights status, approval status and publication date.
+## 工作流程
+1. 月初制定内容日历：主题、目标客户、业务线、渠道、形式、负责人、发布日期和 CTA。
+2. 产品/工程提供准确资料；市场撰写文案并制作素材；业务负责人核验商业主张。
+3. 发布前检查型号、尺寸、车型年款、工艺名称、认证声明、版权和客户授权。
+4. 发布后 24 小时内检查评论与私信；有效询盘进入 CRM，不在私信中承诺未经核实的参数、价格和交期。
+5. 每周复盘曝光、互动、主页访问、点击、有效询盘和合格商机。
 
-## Workflow
+## 内容模板
+- 产品：应用场景 → 结构/工艺 → 可选规格 → 适配前提 → 询盘 CTA。
+- 工艺：工序说明 → 关键控制点 → 检验方法 → 可公开的设备/检测证据。
+- 技术教育：问题 → 原理 → 风险 → 核验方法 → 适用范围。
 
-Brief → Draft → Technical / brand review → Approval → Publish → Community response → Performance review.
-
-Use only assets that URANUS owns or is authorized to publish. Obtain permission before using customer vehicles, logos, testimonials or project details.
+## 质量红线
+禁止虚构客户案例、测试结果、产能、库存、认证和车辆适配；禁止未经许可发布客户商标、车牌、订单或图纸。

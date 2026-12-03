@@ -1,15 +1,22 @@
 ---
-title: SEO & Conversion
+title: SEO 与询盘转化指引
 ---
 
-# SEO & Conversion
+# SEO 与询盘转化指引
 
-## Core operating loop
+## 关键词架构
+按搜索意图建立主题集群：wheel manufacturer、forged wheels、flow forming wheels、custom wheels、OEM wheel supplier、wheel distributor，以及尺寸/车型/应用场景长尾词。关键词必须匹配真实供货能力，不创建无法兑现的产品页。
 
-1. Map search intent to a specific business line and landing page.
-2. Publish useful, technically accurate content.
-3. Ensure page titles, descriptions, headings and internal links are coherent.
-4. Measure qualified inquiries rather than traffic alone.
-5. Review search queries and conversion friction monthly.
+## 页面优化 SOP
+1. 每页只设一个主要搜索意图和一个主关键词主题。
+2. 标题、H1、描述、URL、正文、图片替代文本保持语义一致。
+3. 产品页写清参数、工艺、适用范围、限制条件和询盘所需资料。
+4. 技术文章由产品/工程岗位审核，避免错误参数被搜索传播。
+5. 建立内链：技术知识 → 产品类别 → 业务解决方案 → 询盘。
+6. 用 Search Console 监测展示、点击、排名和索引；用分析工具监测表单提交与有效询盘。
 
-Do not publish unverified factory claims, certifications, customer references or fitment promises.
+## 转化设计
+CTA 与页面意图匹配：经销商页面使用“申请经销资料”；OEM 页面使用“提交技术 RFQ”；个人定制页面使用“提交车辆信息”。表单提交后进入 CRM，自动/人工确认业务线、来源、国家、需求和负责人。
+
+## 禁止事项
+不堆砌关键词、不伪造评价/客户案例、不复制竞品文案、不发布无法验证的认证、载荷或适配承诺。SEO 流量不是有效询盘，必须追踪到合格商机和成交。

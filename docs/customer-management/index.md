@@ -1,15 +1,13 @@
 ---
-title: Customer Management
+title: 客户生命周期管理
 ---
 
-# Customer Management
+# 客户生命周期管理
 
-Maintain a reliable account history while protecting confidential customer, project and pricing information.
+客户主档保存稳定身份信息；商机记录具体项目；联系人记录角色和沟通许可；报价、订单、投诉和售后作为关联业务记录。
 
-## Core capabilities
+## 生命周期
+目标账户 → 已接触 → 合格潜客 → 活跃商机 → 首单客户 → 活跃客户 → 复购客户 → 风险客户/沉睡客户 → 流失/关闭。
 
-- Company and branch records
-- Contact roles and relationship history
-- Account ownership and handover
-- Opportunity and order history
-- After-sales, retention and repeat-purchase activity
+## 管理规则
+每个客户设唯一负责人；跨业务线机会分开管理；客户归属变更留痕；重要沟通、技术确认和商业承诺归档；个人信息按最小必要原则收集和授权访问。

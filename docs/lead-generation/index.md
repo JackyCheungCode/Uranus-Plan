@@ -1,14 +1,18 @@
 ---
-title: Lead Generation
+title: 市场开发与获客
 ---
 
-# Lead Generation
+# 市场开发与获客
 
-Lead generation combines inbound discovery and targeted outbound prospecting. All sources must be attributable and suitable for the target market.
+获客体系由目标客户定义、名单获取、触达、响应、资格判断和复盘组成。渠道活动必须以合格商机和贡献毛利评价。
 
-## Content map
+## 渠道组合
+- 搜索与独立站：承接主动需求。
+- LinkedIn：定向触达品牌商、进口商、采购与产品负责人。
+- 邮件开发：围绕客户产品组合和市场缺口提供具体价值。
+- 展会与行业目录：建立面对面关系并验证采购角色。
+- 社媒：建立专业可信度并培育需求。
+- 转介绍：利用现有客户、供应商和行业伙伴网络。
 
-- Channel selection and campaign planning
-- Prospect sourcing and data validation
-- Geographic and customer-segment targeting
-- Outreach operations and source performance
+## 统一要求
+每个名单记录来源、采集日期、国家、公司网站、业务类型、联系人职务、联系方式合法性、潜在业务线和验证状态。遵守目标市场隐私、反垃圾邮件和营销通信法规；提供退订方式并维护抑制名单。

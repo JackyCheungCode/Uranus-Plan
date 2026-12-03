@@ -1,13 +1,26 @@
 ---
-title: Qualification Standard
+title: 客户资格评估与分级标准
 ---
 
-# Qualification Standard
+# 客户资格评估与分级标准
 
-Record evidence for each qualification decision. Do not infer purchasing authority or demand from a social profile alone.
+## 客户资格评分（100 分）
+| 项目 | 权重 | 证据 |
+|---|---:|---|
+| 业务匹配 | 25 | 产品线、应用场景、销售渠道 |
+| 需求清晰度 | 20 | 规格、数量、目标价、交期 |
+| 采购潜力 | 20 | 年采购量、门店/分销覆盖、项目规模 |
+| 决策可达性 | 10 | 决策人、采购流程、预算状态 |
+| 付款与信用 | 15 | 付款方式、贸易记录、信用资料 |
+| 合作可行性 | 10 | 市场准入、物流、售后和沟通效率 |
 
-## Minimum record
+A 级 ≥80：优先投入技术/报价资源；B 级 65–79：补齐信息并持续培育；C 级 50–64：标准化跟进；D 级 <50：暂停投入或归档。涉及欺诈、制裁、拒绝必要身份核验等红旗时直接升级，不以分数覆盖风险。
 
-Company identity, website or verifiable business presence, country, customer type, contact role, business line, stated requirement, source and verification date.
+## 轮毂业务必问字段
+- BRAND：国家/区域、渠道类型、现有品牌、目标价位、首单和年度采购计划、是否要求区域保护。
+- OEM/ODM：设计图/样品、轮辋尺寸、PCD、中心孔、偏距、宽度、载荷、结构、材料、表面处理、测试/法规、数量、年量和知识产权归属。
+- GLOBAL SUPPLY：品类清单、技术规格、品牌/原产地限制、供应商要求、交付地点、贸易条款、验货和文件要求。
+- PERSONAL CUSTOMIZATION：车辆 VIN（按隐私规则处理）、品牌/型号/年款/配置、原厂轮毂/轮胎、制动升级、悬挂高度、用途、目标外观、安装地区。
 
-Use a consistent grading framework and document why a lead is accepted, nurtured or disqualified.
+## 资格结论
+必须选择：合格、待补资料、培育、暂缓、拒绝。CRM 写明理由、证据、责任人和复核日期。

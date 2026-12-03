@@ -1,13 +1,13 @@
 ---
-title: Performance & Review
+title: 绩效与经营复盘
 ---
 
-# Performance & Review
+# 绩效与经营复盘
 
-Management reviews should connect activity to qualified opportunities, commercial outcomes and learning.
+指标必须定义口径、数据源、负责人和统计周期。活动量用于管理过程，合格商机、贡献毛利、回款和质量用于判断经营结果。
 
-## Review cadence
-
-- Weekly: execution, pipeline movement, blockers and next actions
-- Monthly: channel quality, conversion, cost and business-line performance
-- Quarterly: market assumptions, resource allocation and strategic priorities
+## 管理节奏
+- 每日：新询盘响应、逾期跟进、重大技术/交付异常。
+- 每周：渠道与销售漏斗、重点账户、报价和样品项目。
+- 每月：业务线收入、贡献毛利、回款、准时交付、质量成本、客户复购。
+- 每季度：市场组合、供应商绩效、产品组合和资源投入复核。

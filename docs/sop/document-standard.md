@@ -1,20 +1,27 @@
 ---
-title: Document Standard
+title: 文件编制与版本控制规范
 ---
 
-# Document Standard
+# 文件编制与版本控制规范
 
-## Required metadata
+## 文件分类与编号
+- 战略/制度：POL
+- 标准作业程序：SOP
+- 工作指引：WI
+- 表单记录：FRM
+- 检查清单：CHK
+- 技术规范：SPEC
 
-- Document ID and title
-- Business line / department
-- Document owner and approver
-- Version and effective date
-- Review date and status
-- Audience and access classification
+建议编号：UR-类别-部门/主题-三位序号，例如 UR-SOP-SAL-001。
 
-## Publishing lifecycle
+## 文件首页元数据
+文件编号、标题、版本、生效日期、文件负责人、批准人、适用部门/业务线、保密级别、关联文件。
 
-Draft → Review → Approved → Published → Superseded.
+## 编写结构
+目的、适用范围、术语、职责、输入、设备/系统、步骤、关键控制点、异常处理、输出记录、验收标准、附件和修订历史。
 
-A Git commit records source history. Business approval must still be explicit and traceable in the operating workflow.
+## 版本规则
+重大流程变化升主版本；局部文字/表单变化升次版本。发布新版本后标记旧版失效，保留历史版本及变更说明。未经批准的草稿不得标记为现行标准。
+
+## 审核责任
+业务负责人审核可执行性；技术/质量/财务/合规岗位审核其专业范围；文件管理员检查编号、格式、链接和版本。正式发布需批准人确认。

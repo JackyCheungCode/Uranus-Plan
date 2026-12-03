@@ -1,17 +1,27 @@
 ---
-title: Metrics & Review
+title: 经营指标定义与复盘 SOP
 ---
 
-# Metrics & Review
+# 经营指标定义与复盘 SOP
 
-Use consistent definitions and report the time window, data source and owner for every metric.
+## 获客指标
+有效线索数、合格线索率、首次响应时长、正向回复率、会议率、合格商机成本、渠道来源成交额。有效线索须有可联系主体和明确业务相关性。
 
-## Suggested metric groups
+## 销售指标
+报价转化率 = 成交订单数 ÷ 同期已完成决策的报价数（需固定统计队列）；赢单率按商机口径定义；平均销售周期；平均订单金额；贡献毛利率；逾期应收比例。
 
-- Acquisition: target accounts, verified contacts, qualified leads
-- Engagement: contact rate, response rate, positive response rate
-- Pipeline: opportunities, quotations, samples, stage conversion
-- Commercial: wins, revenue, gross margin, payment and repeat purchase
-- Operations: response time, overdue follow-ups and data completeness
+## 交付与质量指标
+准时足量交付率（OTIF）、来料/过程/出货不合格率、客户投诉率、退货/索赔率、返工报废成本、纠正措施按期关闭率。统计时明确分母、批次和责任归属。
 
-Do not compare teams or channels without checking differences in lead definitions, sales cycle and attribution.
+## 客户指标
+活跃客户数、复购率、客户流失率、客户集中度、客户生命周期贡献毛利。区分客户数与订单数，避免重复计数。
+
+## 月度复盘流程
+1. 数据负责人锁定上月数据，标记缺失和异常。
+2. 业务线负责人对目标差异进行量化解释。
+3. 将问题区分为市场、产品、价格、销售执行、供应、质量、物流、回款和管理原因。
+4. 每个改善项指定负责人、截止日期、目标值和验证方式。
+5. 下月复盘关闭状态；未完成项目说明阻塞并重新批准期限。
+
+## 禁止
+不得只汇报曝光、粉丝、发送邮件数等表面活动；不得更改统计口径以美化结果；不得把预测订单计入已实现收入。

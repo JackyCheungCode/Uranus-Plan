@@ -1,11 +1,23 @@
 ---
-title: Account Lifecycle
+title: 客户档案与生命周期 SOP
 ---
 
-# Account Lifecycle
+# 客户档案与生命周期 SOP
 
-A customer account should have a clear owner, current status and documented next action.
+## 客户主档字段
+唯一客户编号、法定/商用名称、国家地区、官网、企业类型、地址、税号/注册信息（必要且合法时）、主营业务、业务线标签、客户等级、负责人、来源、风险状态和最近核验日期。
 
-Typical lifecycle: Prospect → Verified → Qualified → Active Opportunity → Customer → Repeat / Retention → Inactive or Closed.
+## 商机字段
+业务线、应用场景、产品/图纸版本、规格、数量、目标价、预计成交额、预计毛利、阶段、竞争情况、决策人、预计成交日期、下一步和失败原因。
 
-Keep customer-specific technical files, quotations and commercial terms restricted to authorized roles and business lines.
+## 生命周期动作
+- 新线索：去重、来源记录、责任人分配。
+- 合格潜客：完成资格评估，制定账户计划。
+- 活跃商机：每次互动更新阶段、金额、风险和下一步。
+- 首单客户：订单交接、交付节点、收货反馈和质量回访。
+- 复购客户：季度需求预测、库存/新品沟通、历史质量和付款表现评估。
+- 沉睡客户：分析停购原因、供应商变化、价格/产品/服务问题后再制定唤醒计划。
+- 流失客户：记录可验证原因，不擅自删除历史交易记录。
+
+## 数据质量
+重复客户合并前核对法定主体、域名和联系人；禁止多人各自维护互相矛盾的主档。客户资料、个人数据和图纸仅按业务需要授权使用。

@@ -1,15 +1,16 @@
 ---
-title: Sales Operations
+title: 销售与商务流程
 ---
 
-# Sales Operations
+# 销售与商务流程
 
-This section standardizes prospect communication and opportunity progression across the four business lines.
+销售阶段统一为：新线索 → 已联系 → 需求确认 → 技术评审 → 报价 → 样品/谈判 → 订单确认 → 生产/采购 → 出运 → 售后/复购。
 
-## Content map
+## 阶段准入条件
+- 需求确认：客户主体、业务线、产品/应用、数量和目标时间已记录。
+- 技术评审：关键参数、图纸版本、适配和法规要求已由对应岗位确认。
+- 报价：成本、贸易条款、有效期、付款、包装、交期和排除项明确。
+- 订单确认：合同/采购订单、技术附件、付款条件和变更规则一致。
+- 交接：销售、工程、采购、生产、质量、物流对交付范围和风险达成一致。
 
-- First-touch outreach
-- Follow-up cadence and interaction logging
-- Discovery and technical requirement collection
-- Quotation, negotiation and closing
-- Lost-opportunity analysis and nurture
+不得为了推进 CRM 阶段而虚报进度。每个商机必须有下一步动作和日期。

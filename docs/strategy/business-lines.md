@@ -1,16 +1,36 @@
 ---
-title: Business Lines
+title: 四大业务线定义与边界
 ---
 
-# Business Lines
+# 四大业务线定义与边界
 
-URANUS operates four coordinated business lines. Each line requires a distinct customer profile, acquisition message and commercial workflow.
+## BRAND｜品牌业务
+**客户**：区域经销商、批发商、改装门店、线上零售商及代理商。  
+**价值**：稳定产品系列、品牌识别、目录/图片/技术资料、渠道政策和售后支持。  
+**关键流程**：渠道筛选 → 区域与客户冲突检查 → 产品组合 → 经销价格 → 首单 → 动销支持 → 复购。  
+**核心指标**：有效经销商数、首单转化率、经销商复购率、渠道库存周转、退换货率、贡献毛利。  
+**边界**：不得在未批准情况下承诺区域独家、最低零售价、账期或未经授权的品牌使用权。
 
-| Business line | Primary customer groups | Primary outcome |
-|---|---|---|
-| BRAND | Distributors, wholesalers, retailers and selected end users | Build demand and distribution for URANUS own-brand products |
-| OEM / ODM | Wheel brands, importers and product businesses | Develop and manufacture customer-branded programs |
-| GLOBAL SUPPLY | Importers, wholesalers and procurement organizations | Match qualified demand with approved supply capability |
-| PERSONAL CUSTOMIZATION | Vehicle owners and customization buyers | Convert verified fitment and configuration needs into quotations |
+## OEM/ODM｜定制制造
+**客户**：轮毂品牌商、汽车改装品牌、批发商及有自有设计的客户。  
+**价值**：工程协作、结构设计、模具/工装、打样验证、量产一致性和可追溯质量。  
+**关键流程**：RFQ → NDA/知识产权边界 → 技术评审 → 可制造性评估 → 成本与报价 → 图纸批准 → 样品 → 测试 → 量产批准 → 出货。  
+**核心指标**：技术评审周期、打样一次通过率、开发周期、量产良率、准时交付率、索赔率。  
+**边界**：未完成图纸版本确认、载荷/适配核验和测试批准，不得承诺量产或道路使用合规。
 
-Shared marketing infrastructure does not remove the need to separate customer records, project information, pricing and intellectual property.
+## GLOBAL SUPPLY｜全球供应
+**客户**：进口商、采购公司、批发商、项目承包商及多品类采购客户。  
+**价值**：多供应商整合、规格匹配、供应商审核、采购协调、质量与物流统筹。  
+**关键流程**：需求拆解 → 供应商寻源 → 资质/能力审核 → 比价与样品 → 采购订单 → 过程检验 → 集货/文件 → 出运 → 对账。  
+**核心指标**：供应商准入率、报价响应时间、采购节省、批次合格率、准时足量交付率、供应商集中度。  
+**边界**：不得把未经审核的工厂能力、认证、原产地或品牌授权转述为已验证事实。
+
+## PERSONAL CUSTOMIZATION｜个人定制
+**客户**：个人车主、改装工作室、精品车行。  
+**价值**：围绕具体车辆、制动系统、使用场景和外观偏好提供可核验的轮毂方案。  
+**关键流程**：车辆信息采集 → 原厂数据核验 → 改装/制动空间确认 → 载荷与法规检查 → 方案图/参数确认 → 价格与交期 → 生产/采购 → 安装复核。  
+**核心指标**：车辆资料完整率、技术确认周期、方案转化率、适配问题率、安装返工率、客户满意度。  
+**边界**：不能仅凭车型名称或照片保证适配；必须核对年款、配置、制动、悬挂、轮胎和目标法规。
+
+## 跨业务线规则
+每个客户建立唯一主档，但商机按业务线分别建档；不同业务线报价、成本、佣金、售后责任和渠道政策分开核算。跨线转交必须记录原负责人、接收人、客户授权范围和下一步动作。

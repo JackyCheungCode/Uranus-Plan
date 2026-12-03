@@ -1,15 +1,15 @@
 ---
-title: Lead Qualification
+title: 客户筛选与分级
 ---
 
-# Lead Qualification
+# 客户筛选与分级
 
-Qualification verifies whether a prospect matches the intended customer profile and has a credible business requirement.
+客户筛选要回答四个问题：客户是否真实、是否匹配业务、是否具备采购条件、是否值得投入资源。
 
-## Qualification dimensions
+## 四道判断
+1. 身份：公司/个人主体、官网、地址、联系人和经营活动是否可信。
+2. 需求：产品类型、尺寸/车型、数量、应用、目标市场和时间是否明确。
+3. 能力：渠道、采购预算、付款能力、决策链和进口能力是否可验证。
+4. 风险：信用、制裁、知识产权、产品责任、合规与沟通异常。
 
-- Legal or trading identity and operating location
-- Business model, product range and sales channels
-- Relevant contact role and decision authority
-- Product category, technical requirements and expected volume
-- Timing, purchasing process and next step
+所有判断标注证据、来源和日期。未知不等于通过；信息不足应进入“待补资料”状态。
