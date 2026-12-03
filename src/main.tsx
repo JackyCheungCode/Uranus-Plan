@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+  Button,
   DynamicPage,
   DynamicPageHeader,
   DynamicPageTitle,
@@ -15,6 +16,7 @@ import {
 import { setTheme } from '@ui5/webcomponents-base/dist/config/Theme.js';
 import '@ui5/webcomponents-react/dist/Assets.js';
 import '@ui5/webcomponents-icons/dist/globe.js';
+import '@ui5/webcomponents-icons/dist/menu.js';
 import { ForumFilterHeader, ForumFilterProvider, ForumsPage } from './ForumsPage';
 import './styles.css';
 
@@ -34,7 +36,7 @@ function App() {
     <div className="uranus-app">
       <NavigationLayout
         mode="Auto"
-        header={<ShellBar primaryTitle="URANUS" showMenuButton onMenuButtonClick={() => setSidebarVisible((visible) => !visible)} />}
+        header={<div className="uranus-shellbar"><Button icon="menu" design="Transparent" accessibleName="切换侧边栏" onClick={() => setSidebarVisible((visible) => !visible)} /><ShellBar primaryTitle="URANUS" /></div>}
         sideContent={sidebarVisible ? sideNavigation : undefined}
       >
         <ForumFilterProvider>
