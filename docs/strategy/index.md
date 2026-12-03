@@ -1,18 +1,21 @@
 ---
-title: Strategy & Market
+title: 战略与业务
 ---
 
-# Strategy & Market
+# 战略与业务
 
-This section defines the direction and market assumptions that guide the global growth program.
+本模块定义 URANUS 的市场定位、四条业务线的客户边界、产品组合和资源优先级。
 
-## Content map
+## 管理输出
+- 年度/季度目标市场清单与优先级
+- 四大业务线年度经营计划
+- 目标客户画像及渠道策略
+- 竞争对手与价格带分析
+- 风险清单及资源配置决策
 
-- Business-line definitions and customer profiles
-- Target-market research and prioritization
-- Competitor and channel intelligence
-- Annual and quarterly planning
-- Resource allocation and management decisions
-
-**Document owner:** Management  
-**Review cadence:** Quarterly, or when a material market assumption changes.
+## 市场决策流程
+1. 明确目标国家、应用车型、轮毂品类和客户类型。
+2. 收集当地进口要求、车辆保有量、改装文化、竞争品牌、渠道结构及价格区间。
+3. 访谈潜在客户，区分真实采购需求与公开信息推断。
+4. 评估毛利空间、物流成本、认证门槛、售后成本和回款风险。
+5. 形成市场进入建议，由业务负责人批准后进入执行。
