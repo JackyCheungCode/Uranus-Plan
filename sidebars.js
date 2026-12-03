@@ -12,4 +12,4 @@ const sidebars = {
     {type: 'category', label: '09 · Performance & Review', link: {type: 'doc', id: 'performance/index'}, items: ['performance/metrics-review']},
   ],
 };
-export default sidebars;
+module.exports = sidebars;
