@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { FluentProvider, webLightTheme, Button, Card, CardHeader, Text, Title1, Title2, Body1, Caption1, Tab, TabList, Nav, NavItem, NavCategory, NavCategoryItem, NavSubItem, NavSubItemGroup, Divider, Badge, Tag, Table, TableHeader, TableHeaderCell, TableRow, TableCell, TableBody, makeStyles, tokens } from '@fluentui/react-components';
+import { FluentProvider, webLightTheme, Button, Card, CardHeader, Text, Title1, Title2, Body1, Caption1, Tab, TabList, Nav, NavCategory, NavCategoryItem, NavSubItem, NavSubItemGroup, Divider, Badge, Tag, Table, TableHeader, TableHeaderCell, TableRow, TableCell, TableBody, makeStyles, tokens } from '@fluentui/react-components';
 import { Home24Regular, Building24Regular, AppsList24Regular, People24Regular, Document24Regular, ArrowUpRight24Regular, Globe24Regular } from '@fluentui/react-icons';
 import './styles.css';
 import { ForumsPage } from './ForumsPage';
@@ -13,9 +13,9 @@ const useStyles = makeStyles({
   header: { height: '56px', display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalL, padding: `0 ${tokens.spacingHorizontalXXL}`, backgroundColor: tokens.colorNeutralBackground1, borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, position: 'sticky', top: 0, zIndex: 10 },
   brand: { fontSize: '16px', fontWeight: 700, letterSpacing: '0.16em' },
   headerMeta: { marginLeft: 'auto', color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase200 },
-  layout: { display: 'grid', gridTemplateColumns: '250px minmax(0, 1fr)', minHeight: 'calc(100vh - 56px)', '@media (max-width: 760px)': { gridTemplateColumns: '1fr' } },
-  sidebar: { backgroundColor: tokens.colorNeutralBackground1, borderRight: `1px solid ${tokens.colorNeutralStroke2}`, padding: tokens.spacingVerticalL, '@media (max-width: 760px)': { display: 'none' } },
-  main: { width: '100%', maxWidth: '1500px', margin: '0 auto', padding: '32px clamp(20px, 4vw, 56px)' },
+  layout: { display: 'grid', gridTemplateColumns: '264px minmax(0, 1fr)', minHeight: 'calc(100vh - 56px)', '@media (max-width: 760px)': { gridTemplateColumns: '1fr' } },
+  sidebar: { backgroundColor: tokens.colorNeutralBackground1, borderRight: `1px solid ${tokens.colorNeutralStroke2}`, padding: `${tokens.spacingVerticalL} ${tokens.spacingHorizontalM}`, position: 'sticky', top: '56px', alignSelf: 'start', height: 'calc(100vh - 56px)', overflowY: 'auto', '@media (max-width: 760px)': { position: 'static', height: 'auto', borderRight: 'none', borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, padding: tokens.spacingVerticalS } },
+  main: { width: '100%', minWidth: 0, maxWidth: '1600px', margin: '0 auto', padding: '32px clamp(20px, 4vw, 56px)' },
   hero: { paddingBottom: tokens.spacingVerticalXXL },
   eyebrow: { color: tokens.colorNeutralForeground3, fontSize: tokens.fontSizeBase100, fontWeight: tokens.fontWeightSemibold, letterSpacing: '0.12em' },
   intro: { maxWidth: '760px', color: tokens.colorNeutralForeground2, lineHeight: tokens.lineHeightBase300 },
@@ -71,9 +71,12 @@ function App() {
   ];
   return <div className={styles.app}>
     <header className={styles.header}><Text className={styles.brand}>URANUS</Text><Badge appearance="outline" color="informative">STRATEGY WORKSPACE</Badge><Text className={styles.headerMeta}>MICROSOFT FLUENT UI · V1.1</Text></header>
-    <div className={styles.layout}><aside className={styles.sidebar}><Nav selectedValue={active} onNavItemSelect={(_, data) => setActive(data.value as PageKey)} aria-label="主导航"><NavCategory value="marketing"><NavCategoryItem icon={<Globe24Regular />}>营销途径</NavCategoryItem><NavSubItemGroup><NavSubItem value="marketing-forums">改装论坛</NavSubItem></NavSubItemGroup></NavCategory>{navItems.map(item => <NavItem key={item.key} value={item.key} icon={item.icon}>{item.label}</NavItem>)}</Nav></aside>
+    <div className={styles.layout}><aside className={styles.sidebar}><Nav selectedValue={active} onNavItemSelect={(_, data) => setActive(data.value as PageKey)} aria-label="主导航">
+        <NavCategory value="marketing"><NavCategoryItem icon={<Globe24Regular />}>营销途径</NavCategoryItem><NavSubItemGroup><NavSubItem value="marketing-forums">改装论坛</NavSubItem></NavSubItemGroup></NavCategory>
+        <NavCategory value="workspace"><NavCategoryItem icon={<AppsList24Regular />}>企业资料</NavCategoryItem><NavSubItemGroup>{navItems.map(item => <NavSubItem key={item.key} value={item.key}>{item.label}</NavSubItem>)}</NavSubItemGroup></NavCategory>
+      </Nav></aside>
       <main className={styles.main}><section className={styles.hero}><Caption1 className={styles.eyebrow}>{current.eyebrow}</Caption1><Title1>{current.title}</Title1><Body1 className={styles.intro}>{current.intro}</Body1><div className="action-row"><Button appearance="primary" icon={<ArrowUpRight24Regular />} onClick={() => setActive('business')}>查看业务流程</Button><Button appearance="secondary" onClick={() => setActive('products')}>浏览产品矩阵</Button></div></section>
-        <Divider /><Title2 className={styles.sectionTitle}>{current.title}</Title2><Body1 className={styles.intro}>{current.intro}</Body1>{renderPage()}
+        <Divider />{renderPage()}
         <footer className={styles.footer}>URANUS · GLOBAL WHEEL BUSINESS · FLUENT UI REACT V9 · ARCHITECTURE BASELINE V1.1</footer>
       </main>
     </div>
