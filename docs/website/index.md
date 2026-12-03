@@ -1,14 +1,18 @@
 ---
-title: Website Growth
+title: 独立站与数字营销
 ---
 
-# Website Growth
+# 独立站与数字营销
 
-The website is the global digital sales hub: it explains the business, demonstrates verified capability and routes qualified inquiries to the correct team.
+独立站是品牌可信度、产品信息和询盘转化的核心入口，不是单纯的产品画册。
 
-## Content map
+## 页面体系
+- 首页：业务定位、核心能力、四条业务线入口、可信证据和明确 CTA。
+- 产品分类：铸造/锻造、单片/多片、乘用车/越野/商用等按实际产品能力组织。
+- 产品详情：型号、尺寸范围、PCD、中心孔、ET、宽度、载荷、结构、表面处理、适配限制及可下载资料。
+- 业务页面：品牌经销、OEM/ODM、全球供应、个人定制分别说明流程与所需资料。
+- 能力页面：设备、工艺、质量控制、测试能力、产能和真实证据。
+- 询盘页面：分业务线收集不同字段，减少无效往返。
 
-- Website information architecture
-- Landing-page and inquiry journey standards
-- Search visibility and technical SEO
-- Analytics, conversion events and optimization
+## 页面验收
+产品参数须来自受控产品数据；图片与型号对应；认证和测试声明有有效证据；询盘表单可用；移动端可读；页面有清晰下一步。不得使用未经授权的品牌商标、车型图片或测试标识。
