@@ -59,31 +59,34 @@ const groups: { title: string; rows: Forum[] }[] = [
 
 const useStyles = makeStyles({
   section: { marginTop: tokens.spacingVerticalXXL },
-  table: { overflowX: 'auto' },
+  sectionHeading: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, marginBottom: tokens.spacingVerticalM },
   note: { marginTop: tokens.spacingVerticalL },
-  intro: { color: tokens.colorNeutralForeground2, maxWidth: '900px', lineHeight: tokens.lineHeightBase300 },
-  summary: { display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: tokens.spacingHorizontalM, marginTop: tokens.spacingVerticalL, '@media(max-width:600px)': { gridTemplateColumns: '1fr' } }
+  summary: { display: 'grid', gridTemplateColumns: 'minmax(180px, 0.7fr) minmax(0, 1.3fr)', gap: tokens.spacingHorizontalM, marginTop: tokens.spacingVerticalL, marginBottom: tokens.spacingVerticalXXL, '@media(max-width:700px)': { gridTemplateColumns: '1fr' } },
+  statCard: { minHeight: '112px' },
+  tableFrame: { border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusMedium, backgroundColor: tokens.colorNeutralBackground1, overflow: 'hidden' },
+  tableScroll: { width: '100%', overflowX: 'auto', overscrollBehaviorX: 'contain', scrollbarWidth: 'auto' },
+  table: { minWidth: '1120px', width: '100%', whiteSpace: 'nowrap' },
+  sectionCaption: { color: tokens.colorNeutralForeground3 }
 });
 
 export function ForumsPage() {
   const styles = useStyles();
   const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
   return <>
-    <Body1 className={styles.intro}>面向全球汽车改装及性能车社区的论坛营销渠道库。建议围绕真实装车案例、轮毂适配知识、产品测试与技术答疑开展长期运营，避免无关灌水和未经许可的广告发布。</Body1>
     <div className={styles.summary}>
-      <Card><CardHeader header={<Text weight="semibold">收录社区</Text>} description={<Title2>{total} 个论坛 / 社区</Title2>} /></Card>
-      <Card><CardHeader header={<Text weight="semibold">首批重点开发</Text>} description={<Text weight="semibold">Bimmerpost · Audizine · MBWorld · Rennlist · Mustang6G · CorvetteForum · NASIOC · GTRLife · PistonHeads · Audi-Sport.net</Text>} /></Card>
+      <Card className={styles.statCard} appearance="filled-alternative"><CardHeader header={<Text weight="semibold">收录社区</Text>} description={<Title2>{total} 个论坛 / 社区</Title2>} /></Card>
+      <Card className={styles.statCard}><CardHeader header={<Text weight="semibold">首批重点开发</Text>} description={<Text weight="semibold">Bimmerpost · Audizine · MBWorld · Rennlist · Mustang6G · CorvetteForum · NASIOC · GTRLife · PistonHeads · Audi-Sport.net</Text>} /></Card>
     </div>
     {groups.map(group => <section className={styles.section} key={group.title}>
-      <Title2>{group.title}</Title2>
-      <div className={styles.table}>
-        <Table aria-label={group.title}>
+      <div className={styles.sectionHeading}><Title2>{group.title}</Title2><Caption1 className={styles.sectionCaption}>{group.rows.length} 个渠道</Caption1></div>
+      <div className={styles.tableFrame}><div className={styles.tableScroll}>
+        <Table className={styles.table} aria-label={group.title}>
           <TableHeader><TableRow><TableHeaderCell>论坛 / 社区</TableHeaderCell><TableHeaderCell>目标车型</TableHeaderCell><TableHeaderCell>常见 PCD / 中心孔</TableHeaderCell><TableHeaderCell>常见轮毂尺寸</TableHeaderCell><TableHeaderCell>主流风格</TableHeaderCell><TableHeaderCell>优先级</TableHeaderCell></TableRow></TableHeader>
           <TableBody>{group.rows.map(row => <TableRow key={row.name}>
             <TableCell><Link href={row.url} target="_blank">{row.name}</Link></TableCell><TableCell>{row.vehicles}</TableCell><TableCell>{row.fitment}</TableCell><TableCell>{row.sizes}</TableCell><TableCell>{row.style}</TableCell><TableCell><Badge appearance="tint" color={row.priority === '高' ? 'success' : row.priority === '暂缓' ? 'danger' : row.priority === '中' ? 'informative' : 'subtle'}>{row.priority}</Badge></TableCell>
           </TableRow>)}</TableBody>
         </Table>
-      </div>
+      </div></div>
     </section>)}
     <Card className={styles.note}><CardHeader header={<Text weight="semibold">欧洲市场合规提示</Text>} description="德国、英国等市场对轮毂可能涉及 TÜV、ABE 或当地型式认证要求。对外推广前应核实具体产品、车型及适用文件；论坛用户经验不能替代认证结论。" /></Card>
     <Card className={styles.note}><CardHeader header={<Text weight="semibold">适配数据使用说明</Text>} description="PCD、中心孔及尺寸仅为车型常见参考，不构成适配承诺。实际报价和发布产品推荐前，必须按具体车型、年款、制动系统、轴荷、ET、螺栓规格及认证要求复核。" /></Card>
