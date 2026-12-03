@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Badge, Body1, Card, CardHeader, Link, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Text, Title2, makeStyles, tokens } from '@fluentui/react-components';
+import { Badge, Body1, Caption1, Card, CardHeader, Link, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Text, Title2, makeStyles, tokens } from '@fluentui/react-components';
 
 type Forum = { name: string; url: string; vehicles: string; fitment: string; sizes: string; style: string; priority: string };
 const groups: { title: string; rows: Forum[] }[] = [
