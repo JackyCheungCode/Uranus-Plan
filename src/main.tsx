@@ -12,6 +12,8 @@ function App() {
     type: 'button',
     'hide-label': 'true',
     'aria-label': sidebarOpen ? '隐藏侧边栏' : '展开侧边栏',
+    'aria-expanded': sidebarOpen,
+    'aria-controls': 'uranus-sidebar',
     onClick: () => setSidebarOpen((open) => !open)
   }, sidebarOpen ? '隐藏导航' : '展开导航');
 
@@ -32,7 +34,7 @@ function App() {
         </header>
 
         <div className="uranus-shell">
-          <aside className="uranus-sidebar" aria-hidden={!sidebarOpen}>
+          <aside id="uranus-sidebar" className="uranus-sidebar" aria-hidden={!sidebarOpen}>
             <div className="uranus-sidebar__eyebrow">WORKSPACE</div>
             <nav aria-label="主导航">
               <a className="uranus-nav-item is-active" href="#forums" aria-current="page">
