@@ -1,15 +1,17 @@
 ---
-title: Outreach & Follow-up
+title: 客户沟通与跟进 SOP
 ---
 
-# Outreach & Follow-up
+# 客户沟通与跟进 SOP
 
-## Communication standard
+## 首次回复结构
+确认收到 → 复述客户目标 → 指出需要补充的关键资料 → 说明下一步和预计反馈时间。避免只回复“请看附件目录”。
 
-Every message must be relevant to the recipient's business, specific about the reason for contact and clear about the next step. Avoid unsupported product or manufacturing claims.
+## 需求访谈
+按业务线提问，记录客户当前方案、痛点、目标应用、数量、预算/目标价、决策流程、竞品/现有供应商、时间表和成功标准。
 
-## Follow-up record
+## 跟进节奏
+未回复的常规 B2B 线索：第 1 次联系后 3–5 个工作日跟进；第二次间隔约 5–7 个工作日；第三次提供新信息并询问是否继续；之后转入低频培育。客户明确拒绝、退订或要求停止联系，立即停止。
 
-Log the channel, date, message context, response, objection, agreed next action, owner and next follow-up date.
-
-Respect applicable privacy, anti-spam and opt-out requirements in the recipient's jurisdiction.
+## 每次跟进记录
+日期、渠道、参与人、客户反馈原文摘要、异议、阶段变化、承诺事项、下一步负责人和截止日期。不得编造客户意向或将自动回复视为有效回复。
