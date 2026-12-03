@@ -59,7 +59,7 @@ const groups: { title: string; rows: Forum[] }[] = [
 ];
 
 const useStyles = makeStyles({
-  controlPanel: { padding: tokens.spacingVerticalL, marginBottom: tokens.spacingVerticalXXL, borderRadius: tokens.borderRadiusLarge, borderColor: tokens.colorNeutralStroke2, backgroundColor: tokens.colorNeutralBackground1, boxShadow: tokens.shadow2 },
+  controlPanel: { padding: tokens.spacingVerticalL, marginBottom: tokens.spacingVerticalXXL, borderRadius: tokens.borderRadiusLarge, border: `1px solid ${tokens.colorNeutralStroke2}`, backgroundColor: tokens.colorNeutralBackground1, boxShadow: tokens.shadow2 },
   toolbar: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalL, marginBottom: tokens.spacingVerticalM, '@media (max-width: 640px)': { alignItems: 'stretch', flexDirection: 'column' } },
   search: { width: 'min(100%, 360px)', '@media (max-width: 640px)': { width: '100%' } },
   tabs: { overflowX: 'auto', maxWidth: '100%' },
