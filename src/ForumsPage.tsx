@@ -1,7 +1,6 @@
 import * as React from 'react';
 import {
   AnalyticalTable,
-  Avatar,
   FilterBar,
   FilterGroupItem,
   Input,
@@ -73,7 +72,7 @@ const groups: { title: string; rows: Forum[] }[] = [
 const makerCatalog:{name:string;domain:string;terms:string[]}[]=[
 {name:'BMW',domain:'bmw.com',terms:['宝马','Bimmer']},{name:'Audi',domain:'audi.com',terms:['奥迪','Audi']},{name:'Volkswagen',domain:'vw.com',terms:['高尔夫','Jetta','VW']},{name:'Mercedes-Benz',domain:'mercedes-benz.com',terms:['奔驰','Mercedes','Benz']},{name:'Porsche',domain:'porsche.com',terms:['保时捷','Porsche']},{name:'Ford',domain:'ford.com',terms:['福特','Ford','野马','F-150']},{name:'Chevrolet',domain:'chevrolet.com',terms:['科迈罗','克尔维特','Corvette','Camaro']},{name:'Dodge',domain:'dodge.com',terms:['道奇','Dodge','Challenger','Charger']},{name:'Subaru',domain:'subaru.com',terms:['斯巴鲁','Subaru','WRX','BRZ']},{name:'Nissan',domain:'nissanusa.com',terms:['日产','Nissan','GT-R','350Z','370Z']},{name:'Toyota',domain:'toyota.com',terms:['丰田','Toyota','GR86']},{name:'Honda',domain:'automobiles.honda.com',terms:['本田','Honda','Civic','S2000']},{name:'Acura',domain:'acura.com',terms:['讴歌','Acura','NSX','TLX']},{name:'Lexus',domain:'lexus.com',terms:['雷克萨斯','Lexus']},{name:'Mitsubishi',domain:'mitsubishi-motors.com',terms:['三菱','Mitsubishi','Evo']},{name:'Mazda',domain:'mazda.com',terms:['马自达','Mazda','MX-5']},{name:'Tesla',domain:'tesla.com',terms:['特斯拉','Tesla','Model 3','Model Y']},{name:'Jeep',domain:'jeep.com',terms:['Jeep','Wrangler']}
 ];
-function getMakers(vehicles:string){return makerCatalog.filter(m=>m.terms.some(t=>vehicles.toLowerCase().includes(t.toLowerCase())));}
+function getMakers(vehicles:string){return makerCatalog.filter(m=>m.terms.some(t=>vehicles.toLowerCase().includes(t.toLowerCase()))).map(m=>m.name);}
 
 
 type Priority = 'all' | '高' | '中' | '低' | '暂缓';
@@ -106,7 +105,7 @@ export function ForumFilterHeader() {
         header={<Title level="H5">渠道筛选</Title>}
         search={
           <Input
-            placeholder="搜索论坛、品牌、车型或风格"
+            placeholder="搜索论坛、制造商或改装风格"
             value={query}
             showClearIcon
             onInput={(event: any) => setQuery(event.target.value)}
@@ -135,23 +134,9 @@ const ForumNameCell = ({ row }: any) => (
   <Link href={row.original.url} target="_blank">{row.original.name}</Link>
 );
 
-const VehicleCell = ({ row }: any) => {
-  const makers = getMakers(row.original.vehicles);
-  return (
-    <div className="uranus-maker-cell">
-      {makers.map((maker) => (
-        <Avatar
-          key={maker.name}
-          size="XS"
-          shape="Circle"
-          accessibleName={maker.name}
-        >
-          <img slot="image" src={`https://logo.clearbit.com/${maker.domain}`} alt="" />
-        </Avatar>
-      ))}
-      <Text>{row.original.vehicles}</Text>
-    </div>
-  );
+const ManufacturerCell = ({ row }: any) => {
+  const manufacturers = getMakers(row.original.vehicles);
+  return <Text>{manufacturers.length ? manufacturers.join(' / ') : '多品牌'}</Text>;
 };
 
 const PriorityCell = ({ row }: any) => {
@@ -167,14 +152,14 @@ export function ForumsPage() {
     ...group,
     rows: group.rows.filter((row) => {
       const matchesPriority = priority === 'all' || row.priority === priority;
-      const searchable = `${row.name} ${row.vehicles} ${row.style} ${row.priority}`.toLocaleLowerCase();
+      const searchable = `${row.name} ${getMakers(row.vehicles).join(' ')} ${row.style} ${row.priority}`.toLocaleLowerCase();
       return matchesPriority && (!query.trim() || searchable.includes(query.trim().toLocaleLowerCase()));
     })
   })).filter((group) => group.rows.length > 0), [priority, query]);
 
   const columns = React.useMemo(() => [
     { Header: '论坛 / 社区', accessor: 'name', width: 190, minWidth: 170, Cell: ForumNameCell },
-    { Header: '目标车系 / 制造商', accessor: 'vehicles', width: 410, minWidth: 340, Cell: VehicleCell },
+    { Header: '制造商', accessor: 'vehicles', width: 220, minWidth: 180, Cell: ManufacturerCell },
     { Header: '主流改装风格', accessor: 'style', width: 300, minWidth: 220 },
     { Header: '优先级', accessor: 'priority', width: 120, minWidth: 110, Cell: PriorityCell }
   ], []);

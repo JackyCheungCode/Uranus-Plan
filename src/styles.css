@@ -19,8 +19,6 @@ body { background: var(--sapBackgroundColor, #f5f6f7); color: var(--sapTextColor
 .uranus-analytical-table { min-width: 100%; }
 .uranus-analytical-table [role="gridcell"],
 .uranus-analytical-table [role="columnheader"] { white-space: nowrap; }
-.uranus-maker-cell { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.5rem; min-width: 20rem; white-space: nowrap; }
-.uranus-maker-cell ui5-avatar { flex: 0 0 auto; border: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9); }
 .uranus-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; min-height: 12rem; border: 1px dashed var(--sapGroup_ContentBorderColor, #d9d9d9); background: var(--sapGroup_ContentBackground, #fff); }
 .uranus-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9); color: var(--sapContent_LabelColor, #667788); font-size: 0.8125rem; }
 @media (max-width: 760px) {

@@ -21,6 +21,7 @@ import './styles.css';
 setTheme('sap_horizon');
 
 function App() {
+  const [sidebarVisible, setSidebarVisible] = React.useState(true);
   const sideNavigation = (
     <SideNavigation accessibleName="主导航">
       <SideNavigationGroup text="营销途径" expanded>
@@ -34,7 +35,7 @@ function App() {
       <NavigationLayout
         mode="Auto"
         header={<ShellBar primaryTitle="URANUS" />}
-        sideContent={sideNavigation}
+        sideContent={sidebarVisible ? sideNavigation : undefined}
       >
         <ForumFilterProvider>
           <DynamicPage
