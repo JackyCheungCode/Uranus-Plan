@@ -1,20 +1,39 @@
 ---
-title: Market Research Framework
+title: 目标市场研究 SOP
 ---
 
-# Market Research Framework
+# 目标市场研究 SOP
 
-Use a consistent evidence standard when assessing a new market.
+**文件编号：UR-MKT-001｜责任岗位：市场负责人｜输出：国家/细分市场评估报告**
 
-## Research dimensions
+## 1. 研究范围
+以国家/地区 × 客户类型 × 轮毂品类 × 应用场景为最小分析单元。不得仅以“某国市场大”作为进入依据。
 
-1. Demand signals and addressable customer segments
-2. Local wheel and vehicle fitment requirements
-3. Import rules, certification and product compliance
-4. Competitor positioning and channel structure
-5. Logistics, payment and commercial risk
-6. Potential partners and qualified account availability
+## 2. 数据采集
+- 需求侧：车辆保有量、热门车型、改装文化、商用/越野/赛道需求、季节性。
+- 渠道侧：进口商、批发商、经销商、改装门店、电商卖家、车队及品牌商。
+- 竞争侧：主流品牌、产品定位、尺寸覆盖、材料/工艺、质保政策、价格带。
+- 贸易侧：关税、进口税、原产地规则、认证/标签、港口、运输方式、付款习惯。
+- 风险侧：汇率、制裁与出口管制、知识产权、产品责任、售后和拒付风险。
 
-## Required output
+## 3. 研究步骤
+1. 先定义假设：目标客户是谁、购买何种轮毂、解决什么问题。
+2. 使用海关统计、行业协会、车辆数据、搜索趋势、竞品目录和客户访谈交叉验证。
+3. 将数据标记为“官方数据、第三方数据、客户反馈、推断”，记录来源与日期。
+4. 抽样核查至少 10 家目标企业；样本不足时明确标注，不外推为市场全貌。
+5. 估算可服务市场：目标客户数 × 预计年采购量 × 可实现平均售价；分别给出保守/基准/积极情景。
+6. 计算落地成本：产品成本 + 包装 + 内陆运输 + 国际运费 + 保险 + 关税税费 + 清关/仓储 + 售后准备金。
+7. 输出进入建议：优先级、目标客户名单、首批产品组合、渠道、预算、负责人和 90 天验证指标。
 
-Each market assessment should state its source date, evidence, assumptions, risks, opportunity rating and recommended next action. Separate verified facts from estimates.
+## 4. 评估维度
+| 维度 | 关键问题 |
+|---|---|
+| 需求 | 有明确车型/应用需求，还是仅有流量信号？ |
+| 竞争 | 差异化是否能被客户理解并愿意付费？ |
+| 利润 | 扣除物流、折扣、佣金、售后后是否仍有贡献毛利？ |
+| 准入 | 是否涉及认证、测试、标签或责任主体要求？ |
+| 交付 | 供应商、产能、包装和运输是否可靠？ |
+| 回款 | 客户信用、付款条件和汇率风险是否可控？ |
+
+## 5. 验收标准
+报告必须包含数据来源、更新时间、假设、计算口径、风险、建议和下一步行动；所有关键结论可追溯。未经核实的数据不得写成确定事实。
