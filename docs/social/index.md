@@ -1,15 +1,19 @@
 ---
-title: Social Media
+title: 社交媒体运营
 ---
 
-# Social Media
+# 社交媒体运营
 
-Social channels support brand credibility, product discovery, customer education and relationship development.
+社交媒体承担产品展示、制造能力证明、品牌认知和客户关系培育，不以粉丝数量作为唯一目标。
 
-## Content pillars
+## 渠道定位
+- LinkedIn：B2B 企业、采购负责人、品牌商和经销商开发。
+- Instagram：轮毂视觉、装车效果、工艺细节与改装场景。
+- Facebook：区域社群、经销商互动、产品更新和活动。
+- YouTube 不作为本阶段必要获客渠道；未经批准不使用自动播放视频。
 
-- Product and vehicle applications
-- Manufacturing and engineering evidence
-- Customer projects and approved case studies
-- Brand and distributor information
-- Educational content and frequently asked questions
+## 内容支柱
+产品与参数、制造工艺、质量控制、车型应用、客户案例（取得授权）、团队与展会、技术教育、经销商支持。
+
+## 发布前审核
+产品型号和参数准确；车型/图片有授权；客户信息已脱敏；性能和认证声明有证据；CTA 对应具体业务线；评论和私信有负责人跟进。
