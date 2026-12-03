@@ -109,7 +109,7 @@ export function ForumsPage(){
     <div className="uranus-section-heading"><div><span className="uranus-section-index">{String(index+1).padStart(2,'0')}</span><p-heading tag="h3" size="lg">{group.title}</p-heading></div><p-tag>{String(group.rows.length).padStart(2,'0')} CHANNELS</p-tag></div>
     <div className="uranus-table-card">
      <p-table caption={group.title+'渠道列表'}>
-      <p-table-head><p-table-head-row><p-table-head-cell>论坛 / 社区</p-table-head-cell><p-table-head-cell>制造商</p-table-head-cell><p-table-head-cell>主流改装风格</p-table-head-cell><p-table-head-cell>网址</p-table-head-cell><p-table-head-cell>优先级</p-table-head-cell></p-table-row></p-table-head>
+      <p-table-head><p-table-head-row><p-table-head-cell>论坛 / 社区</p-table-head-cell><p-table-head-cell>制造商</p-table-head-cell><p-table-head-cell>主流改装风格</p-table-head-cell><p-table-head-cell>网址</p-table-head-cell><p-table-head-cell>优先级</p-table-head-cell></p-table-head-row></p-table-head>
       <p-table-body>{group.rows.map(row=><p-table-row key={row.name}>
        <p-table-cell>{row.name}</p-table-cell>
        <p-table-cell>{getMakers(row.vehicles).join(' / ')||'多品牌'}</p-table-cell>
