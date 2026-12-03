@@ -15,7 +15,7 @@ declare global {
    'p-table-head-row': React.HTMLAttributes<HTMLElement>;
    'p-table-head-cell': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>,HTMLElement>&{['hide-label']?:boolean|string};
    'p-table-body': React.HTMLAttributes<HTMLElement>;
-   'p-table-row': React.HTMLAttributes<HTMLElement>;
+   'p-table-row': React.HTMLAttributes<HTMLElement> & { key?: React.Key };
    'p-table-cell': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>,HTMLElement>&{multiline?:boolean|string};
    'p-tag': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>,HTMLElement>&{variant?:string};
   }
