@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { Avatar, Badge, Caption1, Link, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Title2, makeStyles, tokens } from '@fluentui/react-components';
+import { Avatar, Badge, Caption1, Card, Input, Link, Tab, TabList, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Text, Title2, makeStyles, tokens } from '@fluentui/react-components';
+import { Search24Regular } from '@fluentui/react-icons';
 
 type Forum = { name: string; url: string; vehicles: string; style: string; priority: string };
 const groups: { title: string; rows: Forum[] }[] = [
@@ -58,13 +59,18 @@ const groups: { title: string; rows: Forum[] }[] = [
 ];
 
 const useStyles = makeStyles({
+  controlPanel: { padding: tokens.spacingVerticalL, marginBottom: tokens.spacingVerticalXXL, borderRadius: tokens.borderRadiusLarge, borderColor: tokens.colorNeutralStroke2, backgroundColor: tokens.colorNeutralBackground1, boxShadow: tokens.shadow2 },
+  toolbar: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalL, marginBottom: tokens.spacingVerticalM, '@media (max-width: 640px)': { alignItems: 'stretch', flexDirection: 'column' } },
+  search: { width: 'min(100%, 360px)', '@media (max-width: 640px)': { width: '100%' } },
+  tabs: { overflowX: 'auto', maxWidth: '100%' },
+  resultLine: { display: 'flex', justifyContent: 'flex-end', marginTop: tokens.spacingVerticalM, color: tokens.colorNeutralForeground3 },
   section: { marginTop: tokens.spacingVerticalXXL },
   sectionHeading: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, marginBottom: tokens.spacingVerticalM },
-  note: { marginTop: tokens.spacingVerticalL },
-  tableFrame: { border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusMedium, backgroundColor: tokens.colorNeutralBackground1, overflow: 'hidden' },
+  tableFrame: { border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, backgroundColor: tokens.colorNeutralBackground1, overflow: 'hidden', boxShadow: tokens.shadow2 },
   tableScroll: { width: '100%', overflowX: 'auto', overscrollBehaviorX: 'contain', scrollbarWidth: 'auto' },
   table: { width: '100%', tableLayout: 'auto' },
-  sectionCaption: { color: tokens.colorNeutralForeground3 }
+  sectionCaption: { color: tokens.colorNeutralForeground3 },
+  emptyState: { padding: tokens.spacingVerticalXXL, textAlign: 'center', border: `1px dashed ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, backgroundColor: tokens.colorNeutralBackground1 }
 });
 
 const makerCatalog:{name:string;domain:string;terms:string[]}[]=[
@@ -74,9 +80,39 @@ function getMakers(vehicles:string){return makerCatalog.filter(m=>m.terms.some(t
 
 export function ForumsPage() {
   const styles = useStyles();
-  const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
-  return <>{groups.map(group => <section className={styles.section} key={group.title}>
-      <div className={styles.sectionHeading}><Title2>{group.title}</Title2><Caption1 className={styles.sectionCaption}>{group.rows.length} 个渠道</Caption1></div>
+  const [query, setQuery] = React.useState('');
+  const [priority, setPriority] = React.useState('all');
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const filteredGroups = groups.map(group => ({
+    ...group,
+    rows: group.rows.filter(row => {
+      const matchesPriority = priority === 'all' || row.priority === priority;
+      const searchable = `${row.name} ${row.vehicles} ${row.style} ${row.priority}`.toLocaleLowerCase();
+      return matchesPriority && (!normalizedQuery || searchable.includes(normalizedQuery));
+    })
+  })).filter(group => group.rows.length > 0);
+  const visibleTotal = filteredGroups.reduce((sum, group) => sum + group.rows.length, 0);
+
+  return <>
+    <Card className={styles.controlPanel} appearance="outline">
+      <div className={styles.toolbar}>
+        <div>
+          <Text weight="semibold" size={400}>渠道筛选</Text>
+          <Caption1 block>按论坛名称、目标车系或改装风格查找</Caption1>
+        </div>
+        <Input className={styles.search} value={query} onChange={(_, data) => setQuery(data.value)} contentBefore={<Search24Regular />} placeholder="搜索论坛、品牌、车型或风格" aria-label="搜索论坛目录" />
+      </div>
+      <TabList className={styles.tabs} selectedValue={priority} onTabSelect={(_, data) => setPriority(String(data.value))} size="medium">
+        <Tab value="all">全部渠道</Tab>
+        <Tab value="高">高优先级</Tab>
+        <Tab value="中">中优先级</Tab>
+        <Tab value="低">低优先级</Tab>
+        <Tab value="暂缓">暂缓</Tab>
+      </TabList>
+      <div className={styles.resultLine}><Caption1>当前显示 {visibleTotal} 个渠道</Caption1></div>
+    </Card>
+    {filteredGroups.length === 0 ? <Card className={styles.emptyState} appearance="outline"><Text weight="semibold">没有匹配的渠道</Text><Caption1 block>请调整搜索关键词或优先级筛选条件</Caption1></Card> : filteredGroups.map(group => <section className={styles.section} key={group.title}>
+      <div className={styles.sectionHeading}><Title2>{group.title}</Title2><Badge appearance="tint" color="informative">{group.rows.length} 个渠道</Badge></div>
       <div className={styles.tableFrame}><div className={styles.tableScroll}>
         <Table className={`${styles.table} forum-directory-table`} aria-label={group.title}>
           <TableHeader><TableRow><TableHeaderCell>论坛 / 社区</TableHeaderCell><TableHeaderCell>目标车系 / 制造商</TableHeaderCell><TableHeaderCell>主流改装风格</TableHeaderCell><TableHeaderCell>优先级</TableHeaderCell></TableRow></TableHeader>
