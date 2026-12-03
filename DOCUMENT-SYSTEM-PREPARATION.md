@@ -1,6 +1,6 @@
 # URANUS 文档系统 — 前期准备与技术基线
 
-> 版本：V0.1  
+> 版本：V0.2  
 > 日期：2026-12-03  
 > 阶段：Pre-development / 前期准备  
 > 项目仓库：JackyCheungCode/Uranus-Plan  
@@ -288,3 +288,196 @@ src/
 - Fluent UI React Components: https://www.npmjs.com/package/@fluentui/react-components
 
 本文件是前期技术与产品准备基线，不代表已开始开发或已完成生产部署。
+
+---
+
+# V0.2 决策补充：内部只读文档系统
+
+> 本节根据项目负责人于 2026-12-03 确认的要求制定。若与前文存在冲突，以本节为准。
+
+## 12. 已确认的产品决策
+
+| 决策项 | 确认结果 |
+|---|---|
+| 系统访问范围 | 企业内部系统，不对公众开放 |
+| 首期内容管理 | 只读：阅读、搜索、分类、版本追踪 |
+| 首期身份认证 | 必须登录；仅允许管理员授权的企业成员 |
+| 首期内容来源 | GitHub 仓库中的 Markdown / MDX 文档 |
+| 首期编辑方式 | 通过 Git 提交、代码审查和合并更新文档 |
+| 首期发布方式 | 构建后部署到受 Cloudflare Access 保护的 Cloudflare Pages |
+| 匿名访问 | 禁止 |
+| 在线编辑、上传、审批 | 不纳入 MVP |
+
+**重要：** “内部系统”不是把页面做成不公开链接。所有 HTML、JS、CSS、搜索索引、Markdown 内容和附件都必须在访问控制保护范围内。不能把私有文档内容打包到公开静态资源、公开对象存储或公开搜索索引中。
+
+## 13. 修订后的首期技术架构
+
+采用静态优先、身份认证前置的架构：
+
+| 层级 | 首期技术 | 责任 |
+|---|---|---|
+| Web 应用 | React + TypeScript + Vite | 文档 UI 与路由 |
+| 组件系统 | Fluent UI React v9 / Fluent 2 | 所有基础交互组件与主题 |
+| 文档内容 | Markdown；必要时 MDX | 文档正文和元数据 |
+| 文档构建 | 构建时读取仓库内容并生成页面/索引 | 只把授权发布的内部文档编入构建产物 |
+| 搜索 | 构建时生成本地全文索引 | 在已认证的站点内进行中英文检索 |
+| 托管 | Cloudflare Pages | 静态资源分发 |
+| 身份与访问控制 | Cloudflare Zero Trust Access | 在请求到达站点前完成身份验证与授权 |
+| 版本追踪 | GitHub commits / tags | 内容差异、历史版本、回滚 |
+| CI/CD | GitHub Actions 或已验证的 Pages Git 集成 | 检查、构建、部署 |
+
+首期不引入数据库、CMS、Workers API、D1 或 R2。只读文档的元数据可以随文档保存在 Git 中；附件先作为仓库受控内容构建并随站点部署。待文档数量、附件体积或动态查询需求达到实际瓶颈，再评估独立存储。
+
+## 14. 身份认证与访问策略
+
+### 14.1 Cloudflare Access 是首期强制安全边界
+
+生产站点必须由 Cloudflare Access 保护。推荐先创建 Self-hosted Access Application，并采用明确的 Allow 策略：
+
+- 只允许管理员指定的企业邮箱地址或企业身份提供商中的授权用户组。
+- 未登录用户必须进入身份验证流程。
+- 已登录但不在允许名单/用户组中的人员必须被拒绝。
+- 不设置面向 Everyone 的 Allow 规则。
+- 管理员账号启用多因素认证（如所选身份提供商支持）。
+
+身份提供商按实际企业账户选择：如果已有 Microsoft Entra ID 或 Google Workspace，优先接入现有企业身份；若尚无统一身份平台，首期可使用 Cloudflare Access Email One-Time PIN，并通过精确邮箱 Allow 列表限制成员。不得自行假设企业邮箱域名。
+
+### 14.2 必须覆盖所有可访问主机名
+
+Cloudflare Pages 的不同访问地址可能由不同 Access 配置覆盖。上线前逐一盘点并验证：
+
+1. 生产项目域名：`uranus-plan.pages.dev`。
+2. 如配置自定义域名：该自定义域名也必须单独建立并验证 Access 应用/策略。
+3. Pages 预览部署域名：启用 Pages Preview Deployments Access Policy。
+4. 项目 `pages.dev` 主域名与预览部署策略不能想当然视为同一策略；必须按 Cloudflare 当前文档完成两类主机名的保护。
+5. 分支别名、哈希预览 URL、历史部署 URL 都要纳入验证范围；未能保护的预览功能应关闭或禁止部署敏感内容。
+
+Cloudflare 文档明确指出，Pages 预览部署策略默认不自动保护项目主 `pages.dev` 域名或自定义域名；保护 `*.pages.dev` 主域名还需要单独配置 Access 应用。若存在自定义域名，也必须为它建立对应 Access 策略。参考：
+- https://developers.cloudflare.com/pages/configuration/preview-deployments/
+- https://developers.cloudflare.com/pages/platform/known-issues/
+
+**发布阻断条件：** 只要存在一个可绕过 Access 的生产、预览、分支或历史部署 URL，就不得把内部文档部署到该环境。
+
+### 14.3 安全实现要求
+
+- Access 在边缘入口进行身份验证；前端路由守卫只用于用户体验，不作为安全措施。
+- 所有文档内容、搜索索引、图片、附件和下载路径均须由受保护主机名提供。
+- 禁止把私有文档同步到公开 CDN、公开 Git 仓库或公开 R2 bucket。
+- 不把隐藏导航、随机 URL、robots.txt 或 noindex 当作访问控制。
+- 搜索索引只包含该内部系统允许访问的文档；未来若引入多团队权限，必须在服务端/构建发布阶段按权限分区，不能仅靠前端过滤。
+- 不在客户端 bundle、源映射、公开日志或分析事件中写入 Access 密钥、API Token、客户机密或供应商成本。
+- GitHub 仓库访问权限应限制为项目成员；启用 MFA，并保护 main 分支。
+- 生产构建只从受保护的生产分支发布；预览环境不得包含未受保护的内部资料。
+
+## 15. 首期只读功能清单（MVP）
+
+### P0 — 必须完成
+
+1. Fluent UI React v9 应用框架、主题和响应式布局。
+2. Cloudflare Access 登录与授权验证。
+3. 内部文档首页及文档空间导航。
+4. 文档列表、分类页、阅读页。
+5. Markdown 渲染：标题、目录、表格、代码、引用、图片和链接。
+6. 中英文全文搜索、关键词高亮、分类/标签筛选。
+7. 文档元数据：状态、负责人、版本号、更新时间、来源。
+8. Git 变更历史入口或文档版本记录视图。
+9. 404、无搜索结果、无权限、加载失败等状态。
+10. 桌面端与移动端适配、键盘可访问性。
+11. 生产与预览环境访问控制测试。
+12. 构建检查、部署后 HTTP 与认证行为验收。
+
+### 明确不做
+
+- 网页端创建/编辑文档。
+- 在线上传文件。
+- 用户自助注册。
+- 评论、协同编辑。
+- 审批流和发布工作台。
+- 对外客户门户。
+- 首期数据库与复杂 CMS。
+
+### 文档更新流程
+
+`编辑 Markdown → Git 提交 → Pull Request / Review → 合并到 main → CI 检查与构建 → 部署 → 访问验证`
+
+GitHub 是首期内容变更的唯一事实来源。生产站点只展示合并并通过构建检查的文档版本。
+
+## 16. 建议的仓库结构
+
+```text
+Uranus-Plan/
+├── content/
+│   ├── company/
+│   ├── brand/
+│   ├── products/
+│   ├── manufacturing/
+│   ├── oem-odm/
+│   ├── global-supply/
+│   ├── sales-marketing/
+│   ├── operations/
+│   ├── templates/
+│   └── archive/
+├── public/
+│   └── assets/
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── navigation/
+│   │   ├── documents/
+│   │   └── search/
+│   ├── lib/
+│   └── styles/
+├── scripts/
+├── .github/
+│   └── workflows/
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+说明：Cloudflare Access 在边缘保护站点；`src/features/auth` 中的客户端状态只负责显示登录用户信息或处理界面，不承担授权判定。若未来需要按文档/团队进行细粒度授权，应先引入受保护的服务端 API，再设计数据层。
+
+## 17. 生产部署与验收标准
+
+生产发布必须同时通过以下检查：
+
+| 检查项 | 通过标准 |
+|---|---|
+| 未登录访问生产域名 | 被 Access 拦截并要求认证，不得返回文档正文 |
+| 授权成员访问 | 登录后可正常加载首页、文档、搜索和附件 |
+| 未授权成员访问 | 被拒绝，不得读取静态文件或搜索索引 |
+| 直接访问文档 URL | 与首页具有相同访问保护 |
+| 直接访问附件 URL | 与文档具有相同访问保护 |
+| 预览/分支/历史部署 URL | 均受保护，或确认已禁用 |
+| 搜索 | 不返回未发布或不允许访问的文档 |
+| Git 版本 | 页面显示的版本/更新时间与生产 commit 一致 |
+| 部署结果 | 检查实际页面与资源 HTTP 响应，不以 API 的 deployment success 单独判定 |
+| 回滚 | 能通过 Git revert 或指定已知稳定 commit 恢复 |
+
+特别说明：HTTP 200 不能单独作为私有站点验收标准。必须同时验证未登录请求被拦截、授权用户可访问、未授权用户不可访问。
+
+## 18. 前期准备待办（按执行顺序）
+
+- [x] 确认企业内部访问范围。
+- [x] 确认首期只读、搜索和版本管理。
+- [x] 确认 Fluent UI React v9。
+- [x] 确认 React + TypeScript + Vite。
+- [ ] 确认企业身份提供商：Microsoft Entra ID / Google Workspace / Email OTP。
+- [ ] 收集首批授权成员邮箱或企业用户组。
+- [ ] 确认是否已有企业自定义域名；若有，指定内部文档系统域名。
+- [ ] 配置 Cloudflare Access 生产域名策略。
+- [ ] 配置并验证 Pages 主域名、预览域名及自定义域名保护。
+- [ ] 盘点现有文档并标注 Internal / Restricted / Confidential。
+- [ ] 确认首批文档空间、负责人和迁移优先级。
+- [ ] 建立 React + Vite + Fluent UI 工程。
+- [ ] 建立 Markdown 解析、元数据校验和全文索引构建。
+- [ ] 建立 CI 构建、部署和安全验收流程。
+
+## 19. 当前阶段结论
+
+当前阶段只完成了产品边界、技术方案和安全架构准备。尚未配置 Cloudflare Access、身份提供商、成员名单或新的 React 工程。现有 `uranus-plan.pages.dev` 不能在完成访问保护和未授权访问测试之前被视为内部文档系统生产环境。
+
+下一阶段应先完成身份提供商与授权成员信息确认，然后配置并验证 Cloudflare Access；之后再搭建 Fluent UI 工程与只读文档 MVP。
