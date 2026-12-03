@@ -1,11 +1,17 @@
 ---
-title: SOP & Training
+title: 标准作业与团队培训
 ---
 
-# SOP & Training
+# 标准作业与团队培训
 
-Standard operating procedures turn repeatable work into teachable and auditable processes.
+本模块规定岗位如何执行、如何处理异常、如何培训新人和如何证明工作完成。
 
-## SOP quality standard
+## SOP 必须具备
+目的与范围、责任岗位、输入资料、工具/表单、操作步骤、关键控制点、输出记录、异常升级、验收标准、版本与修订记录。
 
-Every SOP should define purpose, scope, owner, prerequisites, tools, procedure, acceptance criteria, records, escalation path, revision date and related templates.
+## 执行原则
+- 关键参数不猜测；信息缺失先补齐。
+- 重要承诺不越权；超权限事项升级审批。
+- 关键动作可追溯；不得只留在个人聊天工具。
+- 质量异常先隔离和止损，再调查根因和纠正预防。
+- SOP 发生偏离必须记录原因、批准人、影响范围和补救措施。
