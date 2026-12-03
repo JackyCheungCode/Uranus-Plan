@@ -1,10 +1,11 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { FluentProvider, webLightTheme, Button, Card, CardHeader, Text, Title1, Title2, Body1, Caption1, Tab, TabList, Nav, NavItem, Divider, Badge, Tag, Table, TableHeader, TableHeaderCell, TableRow, TableCell, TableBody, makeStyles, tokens } from '@fluentui/react-components';
+import { FluentProvider, webLightTheme, Button, Card, CardHeader, Text, Title1, Title2, Body1, Caption1, Tab, TabList, Nav, NavItem, NavCategory, NavCategoryItem, NavSubItem, NavSubItemGroup, Divider, Badge, Tag, Table, TableHeader, TableHeaderCell, TableRow, TableCell, TableBody, makeStyles, tokens } from '@fluentui/react-components';
 import { Home24Regular, Building24Regular, AppsList24Regular, People24Regular, Document24Regular, ArrowUpRight24Regular, Globe24Regular } from '@fluentui/react-icons';
 import './styles.css';
+import { ForumsPage } from './ForumsPage';
 
-type PageKey = 'overview' | 'architecture' | 'products' | 'business' | 'manufacturing' | 'separation';
+type PageKey = 'marketing-forums' | 'overview' | 'architecture' | 'products' | 'business' | 'manufacturing' | 'separation';
 type WorkflowKey = 'brand' | 'oem' | 'supply' | 'custom';
 
 const useStyles = makeStyles({
@@ -28,6 +29,7 @@ const useStyles = makeStyles({
 });
 
 const pageCopy: Record<PageKey, { eyebrow: string; title: string; intro: string }> = {
+  'marketing-forums': { eyebrow: '01 / MARKETING CHANNELS', title: '改装论坛', intro: '全球汽车改装与性能车论坛渠道库，支持市场筛选、车型定位与轮毂适配内容营销。' },
   overview: { eyebrow: '01 / POSITIONING', title: '网站整体定位', intro: 'URANUS 是拥有自有轮毂工厂并经营自主轮毂品牌的专业制造商。网站面向全球市场，承担品牌展示、制造能力证明和商业询盘转化三项任务。' },
   architecture: { eyebrow: '02 / BUSINESS MODEL', title: '整体业务架构', intro: '一个 URANUS 主品牌、一个官方网站，四个清晰的业务板块。四个板块属于同一企业，不拆分为多个消费者品牌。' },
   products: { eyebrow: '03 / PRODUCT PORTFOLIO', title: '自有品牌产品矩阵', intro: 'WHEELS 公开产品目录只展示正式纳入 URANUS 品牌的自有产品。产品系列、制造工艺和产品结构采用独立分类维度。' },
@@ -51,10 +53,11 @@ const workflows: Record<WorkflowKey, { title: string; customer: string; steps: s
 
 function App() {
   const styles = useStyles();
-  const [active, setActive] = React.useState<PageKey>('overview');
+  const [active, setActive] = React.useState<PageKey>('marketing-forums');
   const [workflow, setWorkflow] = React.useState<WorkflowKey>('brand');
   const current = pageCopy[active];
   const renderPage = () => {
+    if (active === 'marketing-forums') return <ForumsPage />;
     if (active === 'overview' || active === 'architecture') return <div className={styles.grid4}>{businessLines.map((line, index) => <Card key={line.key} className={styles.card} appearance="filled-alternative"><CardHeader header={<Text weight="semibold">{line.title}</Text>} description={<Caption1>{line.key}</Caption1>} action={<Badge appearance="filled" color={index === 0 ? 'brand' : 'informative'}>{String(index + 1).padStart(2, '0')}</Badge>} /><Body1 className={styles.cardCopy}>{line.desc}</Body1><div className="tag-row">{line.tags.map(tag => <Tag key={tag} size="small">{tag}</Tag>)}</div></Card>)}</div>;
     if (active === 'products') return <><div className={styles.grid4}>{products.map(([name, desc]) => <Card key={name} className={styles.card}><CardHeader header={<Title2>{name}</Title2>} description={desc} /><Badge color="success" appearance="tint">URANUS 自有品牌</Badge></Card>)}</div><Title2 className={styles.sectionTitle}>产品详情页标准字段</Title2><div className="tag-row">{['产品图片', '型号', '尺寸', '宽度', 'PCD', 'ET', '中心孔', '表面处理', '可选配置', '适配信息', '产品询价'].map(item => <Tag key={item}>{item}</Tag>)}</div></>;
     if (active === 'business') { const item = workflows[workflow]; return <><TabList selectedValue={workflow} onTabSelect={(_, data) => setWorkflow(data.value as WorkflowKey)}><Tab value="brand">品牌销售</Tab><Tab value="oem">OEM / ODM</Tab><Tab value="supply">全球供应链</Tab><Tab value="custom">个人定制</Tab></TabList><Title2 className={styles.sectionTitle}>{item.title}</Title2><Body1>目标客户：{item.customer}</Body1><div className={styles.grid3 + ' workflow-grid'}>{item.steps.map((step, index) => <Card key={step}><CardHeader header={<Badge appearance="tint" color="brand">{String(index + 1).padStart(2, '0')}</Badge>} description={step} /></Card>)}</div></>; }
@@ -68,7 +71,7 @@ function App() {
   ];
   return <div className={styles.app}>
     <header className={styles.header}><Text className={styles.brand}>URANUS</Text><Badge appearance="outline" color="informative">STRATEGY WORKSPACE</Badge><Text className={styles.headerMeta}>MICROSOFT FLUENT UI · V1.1</Text></header>
-    <div className={styles.layout}><aside className={styles.sidebar}><Nav selectedValue={active} onNavItemSelect={(_, data) => setActive(data.value as PageKey)} aria-label="主导航">{navItems.map(item => <NavItem key={item.key} value={item.key} icon={item.icon}>{item.label}</NavItem>)}</Nav></aside>
+    <div className={styles.layout}><aside className={styles.sidebar}><Nav selectedValue={active} onNavItemSelect={(_, data) => setActive(data.value as PageKey)} aria-label="主导航"><NavCategory value="marketing"><NavCategoryItem icon={<Globe24Regular />}>营销途径</NavCategoryItem><NavSubItemGroup><NavSubItem value="marketing-forums">改装论坛</NavSubItem></NavSubItemGroup></NavCategory>{navItems.map(item => <NavItem key={item.key} value={item.key} icon={item.icon}>{item.label}</NavItem>)}</Nav></aside>
       <main className={styles.main}><section className={styles.hero}><Caption1 className={styles.eyebrow}>{current.eyebrow}</Caption1><Title1>{current.title}</Title1><Body1 className={styles.intro}>{current.intro}</Body1><div className="action-row"><Button appearance="primary" icon={<ArrowUpRight24Regular />} onClick={() => setActive('business')}>查看业务流程</Button><Button appearance="secondary" onClick={() => setActive('products')}>浏览产品矩阵</Button></div></section>
         <Divider /><Title2 className={styles.sectionTitle}>{current.title}</Title2><Body1 className={styles.intro}>{current.intro}</Body1>{renderPage()}
         <footer className={styles.footer}>URANUS · GLOBAL WHEEL BUSINESS · FLUENT UI REACT V9 · ARCHITECTURE BASELINE V1.1</footer>
