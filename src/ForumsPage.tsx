@@ -1,16 +1,4 @@
 import * as React from 'react';
-import {
-  AnalyticalTable,
-  FilterBar,
-  FilterGroupItem,
-  Input,
-  Link,
-  Option,
-  Select,
-  Tag,
-  Text,
-  Title
-} from '@ui5/webcomponents-react';
 
 type Forum = { name: string; url: string; vehicles: string; style: string; priority: string };
 const groups: { title: string; rows: Forum[] }[] = [
