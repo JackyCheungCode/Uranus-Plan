@@ -1,7 +1,7 @@
 const sidebars = {
   playbookSidebar: [
     {type: 'doc', id: 'index', label: '手册总览'},
-    {type: 'category', label: '01｜战略与业务', link: {type: 'doc', id: 'strategy/index'}, items: ['strategy/market-research','strategy/business-lines']},
+    {type: 'category', label: '01｜战略与业务', link: {type: 'doc', id: 'strategy/index'}, items: ['strategy/market-research','strategy/business-lines','strategy/global-modification-forum-database']},
     {type: 'category', label: '02｜独立站与数字营销', link: {type: 'doc', id: 'website/index'}, items: ['website/seo-conversion','website/inquiry-handling']},
     {type: 'category', label: '03｜社交媒体运营', link: {type: 'doc', id: 'social/index'}, items: ['social/content-operations']},
     {type: 'category', label: '04｜市场开发与获客', link: {type: 'doc', id: 'lead-generation/index'}, items: ['lead-generation/channel-system','lead-generation/prospecting-sop']},
